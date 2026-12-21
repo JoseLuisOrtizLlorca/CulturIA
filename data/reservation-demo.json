@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "purpose": "Reserva simulada de entradas",
+  "provenance": "Condiciones ficticias aprobadas en 8-G.1",
+  "group": "navegable",
+  "mode": "demo",
+  "reference": "2026-12-09T23:00:00Z",
+  "entries": [
+    {
+      "eventId": "demo:sevilla:paseo-historia",
+      "date": "2026-12-13",
+      "passId": "[\"2026-12-13\",\"fixed\",\"10:30\",null]",
+      "maximum": 4,
+      "price": { "kind": "fixed", "unit": "ticket", "currency": "EUR", "minor": 800 }
+    },
+    {
+      "eventId": "demo:sevilla:jazz-directo",
+      "date": "2026-12-12",
+      "passId": "[\"2026-12-12\",\"fixed\",\"21:00\",null]",
+      "maximum": 6,
+      "price": { "kind": "unknown", "unit": null, "currency": "EUR", "minor": null }
+    },
+    {
+      "eventId": "demo:sevilla:concierto-acustico",
+      "date": "2026-12-12",
+      "passId": "[\"2026-12-12\",\"fixed\",\"19:00\",null]",
+      "maximum": 6,
+      "price": { "kind": "free", "unit": "ticket", "currency": "EUR", "minor": 0 }
+    }
+  ]
+}

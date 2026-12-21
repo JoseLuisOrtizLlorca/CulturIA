@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "planner-scenario",
+  "id": "scenario:sevilla:cultura-de-barrio",
+  "title": "Una mañana de cultura en Sevilla",
+  "label": "Escenario ficticio del planificador. Actividades, lugares y precios simulados. Sin reservas reales.",
+  "timeZone": "Europe/Madrid",
+  "referenceInstant": "2027-02-01T10:00:00+01:00",
+  "scenarioDate": "2027-02-13",
+  "defaults": { "start": "10:00", "end": "12:15", "groupSize": 1, "count": 2, "budgetMinor": 1300, "marginMinutes": 30, "requiredZone": "centro", "preferredCategories": ["patrimonio", "arte"] },
+  "zoneLabels": { "centro": "Centro", "triana": "Triana" },
+  "categoryLabels": { "patrimonio": "Patrimonio", "arte": "Arte", "literatura": "Literatura", "musica": "Música", "taller": "Taller" },
+  "eventDefaults": {
+    "scheduleKind": "fixed",
+    "expiryStatus": "active",
+    "currency": "EUR",
+    "priceUnit": "person",
+    "accessibility": "unknown",
+    "coordinates": null,
+    "provenance": "synthetic",
+    "extraCosts": null
+  },
+  "events": [
+    { "id": "scenario:sevilla:azulejos", "title": "Historias del azulejo sevillano", "category": "patrimonio", "zone": "centro", "venue": "Aula ficticia de la Cerámica", "priceKind": "fixed", "amountMinor": 800, "passes": [{ "id": "manana", "start": "10:00", "end": "11:00", "durationQuality": "confirmed" }], "rationale": "Con 60 min y 8 EUR da inicio al par de presupuesto exacto y margen límite." },
+    { "id": "scenario:sevilla:poesia", "title": "Versos de patio", "category": "literatura", "zone": "centro", "venue": "Patio ficticio de la Buganvilla", "priceKind": "fixed", "amountMinor": 400, "passes": [{ "id": "manana", "start": "10:45", "end": "11:30", "durationQuality": "confirmed" }], "rationale": "Solapa 15 min con Azulejos y termina exactamente al iniciar Grabado y Acuarela." },
+    { "id": "scenario:sevilla:grabado", "title": "Grabado entre naranjos", "category": "arte", "zone": "centro", "venue": "Taller ficticio del Naranjo", "priceKind": "fixed", "amountMinor": 500, "passes": [{ "id": "manana", "start": "11:30", "end": "12:15", "durationQuality": "confirmed" }], "rationale": "Con Azulejos suma 13 EUR y deja 30 min. Sirve de empate con Acuarela." },
+    { "id": "scenario:sevilla:acuarela", "title": "Cuaderno de acuarela del casco antiguo", "category": "arte", "zone": "centro", "venue": "Estudio ficticio del Mirador", "priceKind": "fixed", "amountMinor": 500, "passes": [{ "id": "manana", "start": "11:30", "end": "12:15", "durationQuality": "confirmed" }], "rationale": "Misma hora, duración y precio que Grabado. Su ID precede a Grabado en el desempate." },
+    { "id": "scenario:sevilla:coro", "title": "Coro al mediodía", "category": "musica", "zone": "centro", "venue": "Sala ficticia de las Columnas", "priceKind": "free", "amountMinor": 0, "passes": [{ "id": "manana", "start": "11:15", "end": "11:45", "durationQuality": "confirmed" }], "rationale": "Sin coste. Empieza 15 min después de Azulejos, separa margen de solapamiento." },
+    { "id": "scenario:sevilla:cuaderno", "title": "Taller de cuadernos del río", "category": "taller", "zone": "centro", "venue": "Aula ficticia de Encuadernación", "priceKind": "unknown", "amountMinor": null, "passes": [{ "id": "manana", "start": "12:45", "end": null, "durationQuality": "unknown" }], "rationale": "Precio y duración desconocidos. Amplía casos condicionados sin cambiar costes conocidos." },
+    { "id": "scenario:sevilla:archivo", "title": "Historias del archivo del puente", "category": "patrimonio", "zone": "triana", "venue": "Archivo ficticio del Puente", "priceKind": "free", "amountMinor": 0, "passes": [{ "id": "primero", "start": "09:00", "end": "09:30", "durationQuality": "confirmed" }, { "id": "segundo", "start": "14:00", "end": "14:30", "durationQuality": "confirmed" }], "rationale": "Dos pases del mismo evento, fuera de la franja inicial, con identidad separada. Una combinación automática admite como máximo uno." }
+  ],
+  "expectedScenarios": [
+    { "id": "guiado-inicial", "overrides": {}, "compatibleSorted": [["azulejos", "acuarela"], ["azulejos", "grabado"]], "conditionedCount": 0, "manualCalculation": "Ambos pares suman 800+500=1300 céntimos; 11:30−11:00=30 min y terminan a las 12:15. Dos preferencias en ambos, desempate acuarela antes que grabado." },
+    { "id": "presupuesto-insuficiente", "overrides": { "budgetMinor": 1200 }, "compatibleSorted": [], "conditionedCount": 0, "manualCalculation": "Los dos pares cronológicamente admisibles cuestan 1300; los demás se solapan o no respetan margen." },
+    { "id": "margen-insuficiente", "overrides": { "marginMinutes": 31 }, "compatibleSorted": [], "conditionedCount": 0, "manualCalculation": "30 < 31. Los demás pares elegibles también incumplen tiempo." },
+    { "id": "gratuito-al-ajustar-margen", "overrides": { "budgetMinor": 800, "marginMinutes": 15 }, "compatibleSorted": [["azulejos", "coro"]], "conditionedCount": 0, "manualCalculation": "11:15−11:00=15 min; 800+0=800. Los pares con Grabado o Acuarela exceden el tope." },
+    { "id": "faltantes", "overrides": { "end": "14:00", "budgetMinor": 800 }, "compatibleSorted": [], "conditionedSorted": [["azulejos", "cuaderno"], ["acuarela", "cuaderno"], ["grabado", "cuaderno"], ["poesia", "cuaderno"], ["coro", "cuaderno"]], "manualCalculation": "Taller a las 12:45 y separaciones respectivas 105,30,30,75,60 min. El subtotal cabe, pero su precio y fin no permiten verificar el presupuesto y la franja. Interés prioriza los tres primeros, luego inicio y clave estable." },
+    { "id": "pases-alternativos", "overrides": { "start": "08:00", "end": "15:00", "requiredZone": "triana", "count": 1, "budgetMinor": 0 }, "compatibleSorted": [["archivo:primero"], ["archivo:segundo"]], "conditionedCount": 0, "manualCalculation": "Dos pases de 0 EUR se ordenan 09:00, 14:00. Con cantidad 2 da vacío por tratarse de una sola actividad." },
+    { "id": "edicion-con-solape", "operation": "En el primer resultado inicial sustituir Acuarela por Versos de patio", "expected": "Incompatible por solapamiento 10:45–11:00; subtotal 12 EUR. Deshacer restaura el par compatible." }
+  ],
+  "unitReference": {
+    "activities": [
+      { "id": "A", "start": "10:00", "end": "11:00", "amountMinor": 800 },
+      { "id": "B", "start": "10:45", "end": "11:30", "amountMinor": 400 },
+      { "id": "C", "start": "11:30", "end": "12:15", "amountMinor": 500 },
+      { "id": "D", "start": "12:45", "end": null, "amountMinor": null },
+      { "id": "E", "start": "11:30", "end": "12:15", "amountMinor": 500 }
+    ],
+    "expected": [
+      "Con A,B,C; franja 10:00–12:15, margen 30 y presupuesto 1300: solo A+C compatible. A+B solapa 15 min, B+C tiene margen 0 y lo incumple.",
+      "Con 1299 o 1200 y margen 30: A+C incompatible por precio. Con 1300 y margen 31: incompatible por margen. Con 1300 y fin de franja 12:14: incompatible por fin.",
+      "Con A,C,E, margen 30 y 1300: empate temporal y económico, primero A+C, luego A+E.",
+      "Con A,D, franja hasta 14:00, margen 30 y presupuesto 1300: condicionado por precio y fin de D. Con presupuesto 799: incompatible por subtotal de A, aunque D sea desconocido.",
+      "Con A,B,C y margen 0, presupuesto 900: B+C compatible en el límite exacto de precio y con separación cero. A+B sigue solapándose.",
+      "Con A,B,C,D,E, margen 30, franja hasta 14:00 y límite 400 para dos: ningún par compatible. B+D es el único par condicionado: subtotal conocido 400, pero faltan fin y precio de D."
+    ]
+  }
+}

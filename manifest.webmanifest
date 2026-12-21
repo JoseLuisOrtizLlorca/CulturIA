@@ -1,0 +1,16 @@
+{
+  "name": "CulturIA",
+  "short_name": "CulturIA",
+  "lang": "es",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#27584a",
+  "background_color": "#f8f3e9",
+  "icons": [
+    { "src": "assets/marca/pwa-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/marca/pwa-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/marca/pwa-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

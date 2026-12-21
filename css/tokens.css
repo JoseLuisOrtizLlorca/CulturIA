@@ -1,0 +1,148 @@
+@font-face {
+  font-family: Fraunces;
+  src: url("../assets/fuentes/Fraunces-1.000.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Inter;
+  src: url("../assets/fuentes/InterVariable-4.1.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  /* Primitivos y alias utilizados del inventario 8-A.2 v1.1. */
+  --green-100: #e5ede6;
+  --green-700: #27584a;
+  --green-800: #1e493d;
+  --green-900: #16392f;
+  --terracotta-700: #9c412d;
+  --ivory-100: #f8f3e9;
+  --white: #fff;
+  --charcoal-900: #242823;
+  --sand-100: #f3e8d0;
+  --gray-700: #4b514b;
+  --gray-300: #d8d1c4;
+  --blue-700: #174b73;
+  --blue-100: #e7f1f8;
+  --gray-500: #777a70;
+  --error-700: #a52d36;
+  --error-100: #fdebec;
+  --success-700: #24613e;
+  --success-100: #e6f3e9;
+  --warning-700: #78470d;
+  --warning-100: #fff1d6;
+  --brand-primary: var(--green-700);
+  --brand-secondary: var(--terracotta-700);
+  --text-on-header: var(--white);
+  --surface-canvas: var(--ivory-100);
+  --surface-default: var(--white);
+  --surface-dialog: var(--surface-default);
+  --border-dialog: var(--border-subtle);
+  --dialog-overlay: rgb(36 40 35 / .55);
+  --text-primary: var(--charcoal-900);
+  --text-secondary: var(--gray-700);
+  --text-on-primary: var(--white);
+  --action-primary: var(--green-700);
+  --action-hover: var(--green-800);
+  --action-pressed: var(--green-900);
+  --link: var(--green-700);
+  --link-hover: var(--green-800);
+  --link-pressed: var(--green-900);
+  --surface-selected: var(--green-100);
+  --border-selected: var(--green-700);
+  --text-selected: var(--green-700);
+  --border-subtle: var(--gray-300);
+  --border-control: var(--gray-500);
+  --surface-demo: var(--sand-100);
+  --text-demo: var(--charcoal-900);
+  --surface-real: var(--green-100);
+  --text-real: var(--green-700);
+  --map-canvas: #f7f5eb;
+  --map-tile-background: #ddd;
+  --map-marker: var(--green-700);
+  --map-marker-selected: var(--blue-700);
+  --map-marker-text: var(--white);
+  --map-halo-light: var(--white);
+  --map-halo-dark: #172421;
+  --status-info-text: var(--blue-700);
+  --status-info-surface: var(--blue-100);
+  --status-error-text: var(--error-700);
+  --status-error-surface: var(--error-100);
+  --status-success-text: var(--success-700);
+  --status-success-surface: var(--success-100);
+  --status-warning-text: var(--warning-700);
+  --status-warning-surface: var(--warning-100);
+  --focus-ring: var(--blue-700);
+  --focus-on-dark: var(--ivory-100);
+  --focus-gap: var(--white);
+
+  --space-4: .25rem;
+  --space-8: .5rem;
+  --space-12: .75rem;
+  --space-16: 1rem;
+  --space-24: 1.5rem;
+  --space-32: 2rem;
+  --gap-related: var(--space-8);
+  --gap-control: var(--space-12);
+  --gap-section: var(--space-24);
+  --padding-card: var(--space-16);
+  --radius-compact: var(--space-4);
+  --radius-default: .5rem;
+  --size-control: 3rem;
+  --size-target: 2.75rem;
+  --size-icon: 1.5rem;
+  --size-header: 4rem;
+  --size-bottom-nav: 4.5rem;
+  --size-container: 75rem;
+  --border-default: 1px;
+  --border-focus: 2px;
+  --font-display: Fraunces, Georgia, serif;
+  --font-body: Inter, system-ui, sans-serif;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --brand-secondary: #ffb6a2;
+  --surface-canvas: #17211d;
+  --surface-default: #222f29;
+  --surface-dialog: #293831;
+  --border-dialog: var(--border-control);
+  --dialog-overlay: rgb(8 13 10 / .55);
+  --text-primary: #f6f1e7;
+  --text-secondary: #c2cdc4;
+  --text-on-primary: #17211d;
+  --action-primary: #85d5b2;
+  --action-hover: #a0e2c3;
+  --action-pressed: #73c6a0;
+  --link: #a4dec5;
+  --link-hover: var(--link);
+  --link-pressed: var(--link);
+  --surface-selected: #30493e;
+  --border-selected: #a4dec5;
+  --text-selected: #a4dec5;
+  --border-subtle: #52655a;
+  --border-control: #8ca296;
+  --surface-demo: #443921;
+  --text-demo: #f7dfa7;
+  --surface-real: var(--surface-selected);
+  --text-real: var(--text-selected);
+  --status-info-surface: #233c4d;
+  --status-info-text: #bcdefb;
+  --status-error-surface: #452b31;
+  --status-error-text: #ffb9bb;
+  --status-success-surface: #234033;
+  --status-success-text: #aee5c4;
+  --status-warning-surface: #4a3a22;
+  --status-warning-text: #f8d38f;
+  --focus-ring: #9ad8ff;
+  --focus-gap: #17211d;
+  --map-canvas: #293831;
+  --surface-disabled: #303d36;
+  --text-disabled: #aab6ac;
+}

@@ -1,0 +1,616 @@
+{
+  "schemaVersion": "1.0",
+  "catalogVersion": "1.1",
+  "kind": "demo",
+  "referenceDate": "2026-12-10",
+  "timeZone": "Europe/Madrid",
+  "notice": "Estás consultando actividades ficticias. Fecha de referencia: 10 de diciembre de 2026.",
+  "categories": [
+    {
+      "id": "musica",
+      "label": "Música"
+    },
+    {
+      "id": "teatro-artes-escenicas",
+      "label": "Teatro y artes escénicas"
+    },
+    {
+      "id": "arte-exposiciones",
+      "label": "Arte y exposiciones"
+    },
+    {
+      "id": "cine-audiovisual",
+      "label": "Cine y audiovisual"
+    },
+    {
+      "id": "patrimonio-visitas",
+      "label": "Patrimonio y visitas culturales"
+    },
+    {
+      "id": "literatura",
+      "label": "Literatura"
+    },
+    {
+      "id": "tradiciones-cultura-popular",
+      "label": "Tradiciones y cultura popular"
+    },
+    {
+      "id": "otras-actividades",
+      "label": "Otras actividades culturales"
+    }
+  ],
+  "cities": [
+    {
+      "id": "sevilla",
+      "label": "Sevilla",
+      "zones": [
+        {
+          "id": "centro",
+          "label": "Centro"
+        },
+        {
+          "id": "triana",
+          "label": "Triana"
+        },
+        {
+          "id": "macarena",
+          "label": "Macarena"
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "demo:sevilla:concierto-acustico",
+      "title": "Concierto acústico",
+      "categoryId": "musica",
+      "tags": [],
+      "description": "Un concierto íntimo de guitarra y voz con versiones acústicas y composiciones propias en un ambiente cercano.",
+      "schedule": {
+        "date": "2026-12-12",
+        "time": "19:00",
+        "timeZone": "Europe/Madrid",
+        "durationMinutes": 45
+      },
+      "location": {
+        "cityId": "sevilla",
+        "city": "Sevilla",
+        "zoneId": "centro",
+        "venue": "Sala Compás",
+        "address": null,
+        "coordinates": null
+      },
+      "price": {
+        "type": "free",
+        "amountMinor": 0,
+        "currency": "EUR"
+      },
+      "attendance": {
+        "conditions": "Reserva previa; plazas simuladas disponibles.",
+        "reservationRequired": true,
+        "availability": "simulated"
+      },
+      "accessibility": {
+        "status": "simulated",
+        "details": "Acceso sin escalones.",
+        "sourceUrl": null
+      },
+      "image": {
+        "path": "assets/demo/concierto-acustico.png",
+        "width": 760,
+        "height": 428,
+        "alt": "",
+        "decorative": true,
+        "source": "demo-ai",
+        "sha256": "9f75f79c54b83f733413b5e07616ced016667250c19743bd101c5ab393b398d4"
+      },
+      "provenance": {
+        "kind": "demo",
+        "origin": "prototype",
+        "provider": null,
+        "externalId": null,
+        "sourceUrl": null,
+        "updatedAt": null,
+        "designReferences": [
+          "https://www.figma.com/design/kJ51MDBYsTh4os8oTqkjvG/CulturIA?node-id=130-279",
+          "https://www.figma.com/design/kJ51MDBYsTh4os8oTqkjvG/CulturIA?node-id=142-1107"
+        ]
+      }
+    },
+    {
+      "id": "demo:sevilla:recital-guitarra",
+      "title": "Recital de guitarra",
+      "categoryId": "musica",
+      "tags": [],
+      "description": "Un recorrido por la guitarra española, con piezas clásicas y de inspiración flamenca interpretadas en un espacio de pequeño aforo.",
+      "schedule": {
+        "date": "2026-12-12",
+        "time": "20:00",
+        "timeZone": "Europe/Madrid",
+        "durationMinutes": 90
+      },
+      "location": {
+        "cityId": "sevilla",
+        "city": "Sevilla",
+        "zoneId": "triana",
+        "venue": "Sala Cuerda",
+        "address": null,
+        "coordinates": null
+      },
+      "price": {
+        "type": "paid",
+        "amountMinor": 1200,
+        "currency": "EUR",
+        "unit": "person"
+      },
+      "attendance": {
+        "conditions": "Entrada de pago; plazas simuladas disponibles.",
+        "reservationRequired": false,
+        "availability": "simulated"
+      },
+      "accessibility": {
+        "status": "simulated",
+        "details": "Acceso sin escalones y aseo adaptado.",
+        "sourceUrl": null
+      },
+      "image": {
+        "path": "assets/demo/recital-de-guitarra.png",
+        "width": 760,
+        "height": 428,
+        "alt": "",
+        "decorative": true,
+        "source": "demo-ai",
+        "sha256": "471e2e71a4963af2878a3911aab05586fed72c4bd62e356f5b9284074f1c2b16"
+      },
+      "provenance": {
+        "kind": "demo",
+        "origin": "prototype",
+        "provider": null,
+        "externalId": null,
+        "sourceUrl": null,
+        "updatedAt": null,
+        "designReferences": [
+          "https://www.figma.com/design/kJ51MDBYsTh4os8oTqkjvG/CulturIA?node-id=130-279"
+        ]
+      }
+    },
+    {
+      "id": "demo:sevilla:jazz-directo",
+      "title": "Jazz en directo",
+      "categoryId": "musica",
+      "tags": [],
+      "description": "Una sesión de jazz en pequeño formato con estándares e improvisaciones que cambian a lo largo de la actuación.",
+      "schedule": {
+        "date": "2026-12-12",
+        "time": "21:00",
+        "timeZone": "Europe/Madrid",
+        "durationMinutes": null
+      },
+      "location": {
+        "cityId": "sevilla",
+        "city": "Sevilla",
+        "zoneId": "macarena",
+        "venue": "Club Contratiempo",
+        "address": null,
+        "coordinates": null
+      },
+      "price": {
+        "type": "unknown",
+        "amountMinor": null,
+        "currency": "EUR"
+      },
+      "attendance": {
+        "conditions": "Condiciones de asistencia y disponibilidad sin confirmar.",
+        "reservationRequired": null,
+        "availability": "unconfirmed"
+      },
+      "accessibility": {
+        "status": "unknown",
+        "details": null,
+        "sourceUrl": null
+      },
+      "image": {
+        "path": "assets/demo/jazz-en-directo.jpg",
+        "width": 448,
+        "height": 252,
+        "alt": "",
+        "decorative": true,
+        "source": "demo-ai",
+        "sha256": "ef8b982b0ff9e279b654e63bfeca7633f7e1754ad324079f042c30d4469d4ef0"
+      },
+      "provenance": {
+        "kind": "demo",
+        "origin": "prototype",
+        "provider": null,
+        "externalId": null,
+        "sourceUrl": null,
+        "updatedAt": null,
+        "designReferences": [
+          "https://www.figma.com/design/kJ51MDBYsTh4os8oTqkjvG/CulturIA?node-id=130-279",
+          "https://www.figma.com/design/kJ51MDBYsTh4os8oTqkjvG/CulturIA?node-id=164-5208"
+        ]
+      }
+    },
+    {
+      "id": "demo:sevilla:miradas-sevilla",
+      "title": "Miradas de Sevilla",
+      "categoryId": "arte-exposiciones",
+      "tags": [],
+      "description": "Una exposición de pintura y fotografía que recorre la luz, los patios y las escenas cotidianas de Sevilla desde distintas miradas artísticas.",
+      "schedule": {
+        "date": "2026-12-10",
+        "time": "17:00",
+        "timeZone": "Europe/Madrid",
+        "durationMinutes": 60
+      },
+      "location": {
+        "cityId": "sevilla",
+        "city": "Sevilla",
+        "zoneId": "centro",
+        "venue": "Sala Azulejo",
+        "address": null,
+        "coordinates": null
+      },
+      "price": {
+        "type": "free",
+        "amountMinor": 0,
+        "currency": "EUR"
+      },
+      "attendance": {
+        "conditions": "Entrada libre hasta completar aforo; disponibilidad sin comprobar.",
+        "reservationRequired": false,
+        "availability": "unconfirmed"
+      },
+      "accessibility": {
+        "status": "simulated",
+        "details": "Acceso sin escalones y aseo adaptado.",
+        "sourceUrl": null
+      },
+      "image": {
+        "path": "assets/demo/miradas-de-sevilla.jpg",
+        "width": 448,
+        "height": 252,
+        "alt": "",
+        "decorative": true,
+        "source": "demo-ai",
+        "sha256": "c07df4f26f1a352735a7b5e1028ae031384efaa02e6662c69e8f827d7974bb93"
+      },
+      "provenance": {
+        "kind": "demo",
+        "origin": "approved-expansion",
+        "provider": null,
+        "externalId": null,
+        "sourceUrl": null,
+        "updatedAt": null,
+        "designReferences": []
+      }
+    },
+    {
+      "id": "demo:sevilla:encuentro-poesia",
+      "title": "Encuentro de poesía",
+      "categoryId": "literatura",
+      "tags": [],
+      "description": "Una lectura de poemas en directo que reúne distintas voces y estilos, con un espacio final para compartir impresiones con el público.",
+      "schedule": {
+        "date": "2026-12-10",
+        "time": "18:30",
+        "timeZone": "Europe/Madrid",
+        "durationMinutes": 60
+      },
+      "location": {
+        "cityId": "sevilla",
+        "city": "Sevilla",
+        "zoneId": "triana",
+        "venue": "Espacio Alfar",
+        "address": null,
+        "coordinates": null
+      },
+      "price": {
+        "type": "free",
+        "amountMinor": 0,
+        "currency": "EUR"
+      },
+      "attendance": {
+        "conditions": "Entrada libre hasta completar aforo; disponibilidad sin comprobar.",
+        "reservationRequired": false,
+        "availability": "unconfirmed"
+      },
+      "accessibility": {
+        "status": "simulated",
+        "details": "Acceso sin escalones.",
+        "sourceUrl": null
+      },
+      "image": {
+        "path": "assets/demo/encuentro-de-poesia.jpg",
+        "width": 448,
+        "height": 252,
+        "alt": "",
+        "decorative": true,
+        "source": "demo-ai",
+        "sha256": "890a72003cdf9bb2b63844f37f8350e0827d977d5fecb561b22bf689c0a0684c"
+      },
+      "provenance": {
+        "kind": "demo",
+        "origin": "approved-expansion",
+        "provider": null,
+        "externalId": null,
+        "sourceUrl": null,
+        "updatedAt": null,
+        "designReferences": []
+      }
+    },
+    {
+      "id": "demo:sevilla:cine-autor",
+      "title": "Cine de autor",
+      "categoryId": "cine-audiovisual",
+      "tags": [],
+      "description": "Proyección de cine independiente centrada en historias cotidianas y nuevas formas de narrar, pensada para quienes disfrutan descubriendo propuestas diferentes.",
+      "schedule": {
+        "date": "2026-12-11",
+        "time": "20:30",
+        "timeZone": "Europe/Madrid",
+        "durationMinutes": 105
+      },
+      "location": {
+        "cityId": "sevilla",
+        "city": "Sevilla",
+        "zoneId": "macarena",
+        "venue": "Cine Candil",
+        "address": null,
+        "coordinates": null
+      },
+      "price": {
+        "type": "paid",
+        "amountMinor": 600,
+        "currency": "EUR",
+        "unit": "person"
+      },
+      "attendance": {
+        "conditions": "Entrada de pago; plazas simuladas disponibles.",
+        "reservationRequired": false,
+        "availability": "simulated"
+      },
+      "accessibility": {
+        "status": "simulated",
+        "details": "Espacio reservado para silla de ruedas; subtitulado sin confirmar.",
+        "sourceUrl": null
+      },
+      "image": {
+        "path": "assets/demo/cine-de-autor.jpg",
+        "width": 448,
+        "height": 252,
+        "alt": "",
+        "decorative": true,
+        "source": "demo-ai",
+        "sha256": "2f18ec507f4214abd96dd269d3cf0f013d94d01c29b73e449b9492028922904f"
+      },
+      "provenance": {
+        "kind": "demo",
+        "origin": "approved-expansion",
+        "provider": null,
+        "externalId": null,
+        "sourceUrl": null,
+        "updatedAt": null,
+        "designReferences": []
+      }
+    },
+    {
+      "id": "demo:sevilla:historias-escenario",
+      "title": "Historias sobre el escenario",
+      "categoryId": "teatro-artes-escenicas",
+      "tags": [],
+      "description": "Una representación teatral de pequeño formato que entrelaza historias de personajes que se cruzan en una misma ciudad.",
+      "schedule": {
+        "date": "2026-12-12",
+        "time": "18:00",
+        "timeZone": "Europe/Madrid",
+        "durationMinutes": 60
+      },
+      "location": {
+        "cityId": "sevilla",
+        "city": "Sevilla",
+        "zoneId": "triana",
+        "venue": "Teatro Patio",
+        "address": null,
+        "coordinates": null
+      },
+      "price": {
+        "type": "paid",
+        "amountMinor": 1500,
+        "currency": "EUR",
+        "unit": "person"
+      },
+      "attendance": {
+        "conditions": "Entrada de pago; plazas simuladas disponibles.",
+        "reservationRequired": false,
+        "availability": "simulated"
+      },
+      "accessibility": {
+        "status": "simulated",
+        "details": "Acceso sin escalones y plazas reservadas.",
+        "sourceUrl": null
+      },
+      "image": {
+        "path": "assets/demo/historias-sobre-el-escenario.jpg",
+        "width": 448,
+        "height": 252,
+        "alt": "",
+        "decorative": true,
+        "source": "demo-ai",
+        "sha256": "f5e61d592f78816bfbe4eaefcf6269295290f3dd325efbc938e8d1ae6ee65e8d"
+      },
+      "provenance": {
+        "kind": "demo",
+        "origin": "approved-expansion",
+        "provider": null,
+        "externalId": null,
+        "sourceUrl": null,
+        "updatedAt": null,
+        "designReferences": []
+      }
+    },
+    {
+      "id": "demo:sevilla:paseo-historia",
+      "title": "Paseo por la historia",
+      "categoryId": "patrimonio-visitas",
+      "tags": [],
+      "description": "Un paseo guiado por calles, plazas y rincones del centro para conocer historias y curiosidades del patrimonio sevillano.",
+      "schedule": {
+        "date": "2026-12-13",
+        "time": "10:30",
+        "timeZone": "Europe/Madrid",
+        "durationMinutes": 90
+      },
+      "location": {
+        "cityId": "sevilla",
+        "city": "Sevilla",
+        "zoneId": "centro",
+        "venue": "Punto de encuentro por concretar (Centro)",
+        "address": null,
+        "coordinates": null
+      },
+      "price": {
+        "type": "paid",
+        "amountMinor": 800,
+        "currency": "EUR",
+        "unit": "person"
+      },
+      "attendance": {
+        "conditions": "Reserva previa; plazas simuladas disponibles.",
+        "reservationRequired": true,
+        "availability": "simulated"
+      },
+      "accessibility": {
+        "status": "simulated",
+        "details": "Recorrido a pie con tramos adoquinados; accesibilidad completa del itinerario sin confirmar.",
+        "sourceUrl": null
+      },
+      "image": {
+        "path": "assets/demo/paseo-por-la-historia.jpg",
+        "width": 448,
+        "height": 252,
+        "alt": "",
+        "decorative": true,
+        "source": "demo-ai",
+        "sha256": "d81a190dbae77f46306f018f814243044e673827a30a9177d61b10326e987263"
+      },
+      "provenance": {
+        "kind": "demo",
+        "origin": "approved-expansion",
+        "provider": null,
+        "externalId": null,
+        "sourceUrl": null,
+        "updatedAt": null,
+        "designReferences": []
+      }
+    },
+    {
+      "id": "demo:sevilla:encuentro-tradiciones",
+      "title": "Encuentro de tradiciones",
+      "categoryId": "tradiciones-cultura-popular",
+      "tags": [],
+      "description": "Una jornada de cultura popular con pequeñas demostraciones de artesanía, música y costumbres tradicionales andaluzas.",
+      "schedule": {
+        "date": "2026-12-13",
+        "time": "12:00",
+        "timeZone": "Europe/Madrid",
+        "durationMinutes": 75
+      },
+      "location": {
+        "cityId": "sevilla",
+        "city": "Sevilla",
+        "zoneId": "macarena",
+        "venue": "Espacio Olivo",
+        "address": null,
+        "coordinates": null
+      },
+      "price": {
+        "type": "free",
+        "amountMinor": 0,
+        "currency": "EUR"
+      },
+      "attendance": {
+        "conditions": "Entrada libre hasta completar aforo; disponibilidad sin comprobar.",
+        "reservationRequired": false,
+        "availability": "unconfirmed"
+      },
+      "accessibility": {
+        "status": "simulated",
+        "details": "Acceso sin escalones.",
+        "sourceUrl": null
+      },
+      "image": {
+        "path": "assets/demo/encuentro-de-tradiciones.jpg",
+        "width": 448,
+        "height": 252,
+        "alt": "",
+        "decorative": true,
+        "source": "demo-ai",
+        "sha256": "f169a12a126d6b218d8dd666e25f5ab345769798c2ff3731ba848ddb41cb24b2"
+      },
+      "provenance": {
+        "kind": "demo",
+        "origin": "approved-expansion",
+        "provider": null,
+        "externalId": null,
+        "sourceUrl": null,
+        "updatedAt": null,
+        "designReferences": []
+      }
+    },
+    {
+      "id": "demo:sevilla:taller-creacion-cultural",
+      "title": "Taller de creación cultural",
+      "categoryId": "otras-actividades",
+      "tags": [],
+      "description": "Un taller práctico para experimentar con materiales, técnicas de composición y creación artística, sin necesidad de experiencia previa.",
+      "schedule": {
+        "date": "2026-12-16",
+        "time": "18:00",
+        "timeZone": "Europe/Madrid",
+        "durationMinutes": 120
+      },
+      "location": {
+        "cityId": "sevilla",
+        "city": "Sevilla",
+        "zoneId": "centro",
+        "venue": "Recinto por concretar (Centro)",
+        "address": null,
+        "coordinates": null
+      },
+      "price": {
+        "type": "unknown",
+        "amountMinor": null,
+        "currency": "EUR"
+      },
+      "attendance": {
+        "conditions": "Condiciones de asistencia y disponibilidad sin confirmar.",
+        "reservationRequired": null,
+        "availability": "unconfirmed"
+      },
+      "accessibility": {
+        "status": "unknown",
+        "details": null,
+        "sourceUrl": null
+      },
+      "image": {
+        "path": "assets/demo/taller-de-creacion-cultural.jpg",
+        "width": 448,
+        "height": 252,
+        "alt": "",
+        "decorative": true,
+        "source": "demo-ai",
+        "sha256": "4a0981e917f4cbe52ab0dea40f7ff058f1320f0866f8b34accd587911d92f64f"
+      },
+      "provenance": {
+        "kind": "demo",
+        "origin": "approved-expansion",
+        "provider": null,
+        "externalId": null,
+        "sourceUrl": null,
+        "updatedAt": null,
+        "designReferences": []
+      }
+    }
+  ]
+}

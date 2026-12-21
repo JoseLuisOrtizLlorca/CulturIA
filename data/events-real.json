@@ -1,0 +1,606 @@
+{
+  "schemaVersion": "1.0",
+  "catalogVersion": "2026-12-11.2",
+  "kind": "real",
+  "timeZone": "Europe/Madrid",
+  "source": {
+    "provider": "Junta de Andalucía",
+    "consultedOn": "2026-12-11",
+    "modifiedAt": "2026-12-11T12:09:32Z",
+    "sha256": "03ff4dc52ce50f189e7a4d6b27192723503b60d8d57aea64479df5944dfad212",
+    "datasetUrl": "https://www.juntadeandalucia.es/datosabiertos/portal/dataset/agenda-de-eventos-organizados-por-la-junta-de-andalucia",
+    "downloadUrl": "https://datos.juntadeandalucia.es/api/v0/schedule/all?format=json",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/deed.es",
+    "supplement": {
+      "id": "junta-navidad",
+      "provider": "Junta de Andalucía · Programación de Navidad 2026",
+      "sourceUrl": "https://www.juntadeandalucia.es/organismos/culturapatrimoniohistoricoydeporte/areas/cultura/museos-arte/programacion-actividades/paginas/programacion-navidad-2026.html",
+      "termsUrl": "https://www.juntadeandalucia.es/informacion/legal.html",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/deed.es",
+      "consultedOn": "2026-12-11"
+    }
+  },
+  "categories": [
+    {
+      "id": "arte-exposiciones",
+      "label": "Arte y exposiciones"
+    },
+    {
+      "id": "patrimonio-visitas",
+      "label": "Patrimonio y visitas culturales"
+    },
+    {
+      "id": "teatro-artes-escenicas",
+      "label": "Teatro y artes escénicas"
+    },
+    {
+      "id": "tradiciones-cultura-popular",
+      "label": "Tradiciones y cultura popular"
+    },
+    {
+      "id": "otras-actividades",
+      "label": "Otras actividades culturales"
+    }
+  ],
+  "zones": [
+    {
+      "id": "cartuja",
+      "label": "La Cartuja"
+    },
+    {
+      "id": "centro",
+      "label": "Centro"
+    },
+    {
+      "id": "parque-maria-luisa",
+      "label": "Parque de María Luisa"
+    }
+  ],
+  "events": [
+    {
+      "id": "real:junta-andalucia:691804",
+      "title": "Comunidad Gitana de Chapina",
+      "categoryId": "arte-exposiciones",
+      "description": "Muestra de documentos del fondo de la Asociación Cultural Alféizar sobre la historia de la comunidad gitana de Chapina.",
+      "tags": [],
+      "status": "scheduled",
+      "providerCategory": "Archivos, Cultura",
+      "schedule": {
+        "timeZone": "Europe/Madrid",
+        "intervals": [
+          {
+            "startDate": "2026-11-05",
+            "endDate": "2026-12-31",
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "startTime": "09:00",
+            "endTime": "14:00",
+            "excludedDates": [
+              "2026-12-07",
+              "2026-12-08",
+              "2026-12-25"
+            ]
+          }
+        ],
+        "durationMinutes": null
+      },
+      "location": {
+        "city": "Sevilla",
+        "zoneId": "cartuja",
+        "venue": "Archivo General de Andalucía · Pabellón del Futuro",
+        "address": "Camino de los Descubrimientos, 8. Entrada por calle Ribera, esquina con Matemáticos Rey Pastor y Castro.",
+        "coordinates": null
+      },
+      "price": {
+        "type": "free",
+        "amountMinor": 0,
+        "currency": "EUR",
+        "concept": null
+      },
+      "attendance": {
+        "reservationRequired": null,
+        "conditions": "El Archivo publica horario especial de Navidad hasta las 13:30 sin indicar sus fechas exactas. Confirma la hora de cierre antes de acudir.",
+        "capacity": null
+      },
+      "accessibility": {
+        "facts": [
+          {
+            "feature": "Rampas de acceso",
+            "scope": "entrance",
+            "details": "El Archivo informa de rampas en el acceso al recinto. El itinerario hasta la muestra está sin confirmar.",
+            "status": "available",
+            "place": "Archivo General de Andalucía",
+            "sourceUrl": "https://www.juntadeandalucia.es/organismos/culturapatrimoniohistoricoydeporte/areas/cultura/archivos/archivos-consejeria/archivo-general-andalucia/aga-ven.html",
+            "consultedOn": "2026-12-11",
+            "publishedOn": null
+          },
+          {
+            "feature": "Ascensores",
+            "scope": "venue",
+            "details": "El Archivo informa de ascensores en el edificio. Su recorrido hasta la sala de la muestra está sin confirmar.",
+            "status": "available",
+            "place": "Archivo General de Andalucía",
+            "sourceUrl": "https://www.juntadeandalucia.es/organismos/culturapatrimoniohistoricoydeporte/areas/cultura/archivos/archivos-consejeria/archivo-general-andalucia/aga-ven.html",
+            "consultedOn": "2026-12-11",
+            "publishedOn": null
+          }
+        ],
+        "contactUrl": "https://www.juntadeandalucia.es/organismos/culturapatrimoniohistoricoydeporte/areas/cultura/archivos/archivos-consejeria/archivo-general-andalucia/aga-ven.html"
+      },
+      "image": null,
+      "provenance": {
+        "kind": "real",
+        "sourceId": "691804",
+        "sourceUrl": "https://www.juntadeandalucia.es/organismos/culturapatrimoniohistoricoydeporte/servicios/actualidad/eventos/detalle/691804.html",
+        "occurrence": null,
+        "consultedOn": "2026-12-11",
+        "updatedOn": null,
+        "publishedOn": null
+      }
+    },
+    {
+      "id": "real:junta-andalucia:691798",
+      "title": "Ferrocarril del Alamillo",
+      "categoryId": "patrimonio-visitas",
+      "description": "Visita a un circuito ferroviario en miniatura en el Parque del Alamillo.",
+      "tags": [],
+      "status": "scheduled",
+      "providerCategory": null,
+      "schedule": {
+        "timeZone": "Europe/Madrid",
+        "intervals": [
+          {
+            "startDate": "2026-12-13",
+            "endDate": "2026-12-13",
+            "weekdays": [
+              0
+            ],
+            "startTime": "11:00",
+            "endTime": "14:00",
+            "excludedDates": []
+          }
+        ],
+        "durationMinutes": null
+      },
+      "location": {
+        "city": "Sevilla",
+        "zoneId": "cartuja",
+        "venue": "Circuito ferroviario del Parque del Alamillo",
+        "address": "A unos 100 metros del Cortijo del Alamillo.",
+        "coordinates": null
+      },
+      "price": {
+        "type": "donation",
+        "amountMinor": 100,
+        "currency": "EUR",
+        "concept": "por persona"
+      },
+      "attendance": {
+        "reservationRequired": null,
+        "conditions": "Sujeto a la meteorología.",
+        "capacity": null
+      },
+      "accessibility": {
+        "facts": [],
+        "contactUrl": "https://www.juntadeandalucia.es/avra/opencms/parque-alamillo/contenido/contacto-formulario.html"
+      },
+      "image": null,
+      "provenance": {
+        "kind": "real",
+        "sourceId": "691798",
+        "sourceUrl": "https://www.juntadeandalucia.es/servicios/actualidad/eventos/detalle/691798.html",
+        "occurrence": null,
+        "consultedOn": "2026-12-11",
+        "updatedOn": null,
+        "publishedOn": null
+      }
+    },
+    {
+      "id": "real:junta-andalucia:694396",
+      "title": "Festival familiar FUNNY",
+      "categoryId": "teatro-artes-escenicas",
+      "description": "Festival familiar al aire libre con actuaciones de música y magia.",
+      "tags": [],
+      "status": "scheduled",
+      "providerCategory": null,
+      "schedule": {
+        "timeZone": "Europe/Madrid",
+        "intervals": [
+          {
+            "startDate": "2026-12-13",
+            "endDate": "2026-12-13",
+            "weekdays": [
+              0
+            ],
+            "startTime": "11:00",
+            "endTime": "18:00",
+            "excludedDates": []
+          }
+        ],
+        "durationMinutes": null
+      },
+      "location": {
+        "city": "Sevilla",
+        "zoneId": "cartuja",
+        "venue": "Zona del Hórreo · Parque del Alamillo",
+        "address": null,
+        "coordinates": null
+      },
+      "price": {
+        "type": "free",
+        "amountMinor": 0,
+        "currency": "EUR",
+        "concept": "Entrada al festival"
+      },
+      "attendance": {
+        "reservationRequired": null,
+        "conditions": "La entrada es gratuita. Las compras y los servicios pueden tener coste.",
+        "capacity": null
+      },
+      "accessibility": {
+        "facts": [],
+        "contactUrl": "https://www.juntadeandalucia.es/avra/opencms/parque-alamillo/contenido/contacto-formulario.html"
+      },
+      "image": null,
+      "provenance": {
+        "kind": "real",
+        "sourceId": "694396",
+        "sourceUrl": "https://www.juntadeandalucia.es/avra/opencms/parque-alamillo/contenido/noticias/2026/20261207_ALAMILLO_FUNNY.html",
+        "occurrence": null,
+        "consultedOn": "2026-12-11",
+        "updatedOn": null,
+        "publishedOn": "2026-12-07"
+      }
+    },
+    {
+      "id": "real:junta-navidad:2026:visitas-juan-de-mesa",
+      "title": "Visitas guiadas a la exposición Juan de Mesa",
+      "categoryId": "arte-exposiciones",
+      "description": "Visita comentada a la exposición sobre Juan de Mesa.",
+      "tags": [],
+      "status": "scheduled",
+      "providerCategory": "Exposiciones comentadas",
+      "schedule": {
+        "timeZone": "Europe/Madrid",
+        "intervals": [
+          {
+            "startDate": "2026-12-22",
+            "endDate": "2026-12-22",
+            "weekdays": [
+              2
+            ],
+            "startTime": "12:00",
+            "endTime": null,
+            "excludedDates": []
+          },
+          {
+            "startDate": "2026-12-22",
+            "endDate": "2026-12-22",
+            "weekdays": [
+              2
+            ],
+            "startTime": "19:00",
+            "endTime": null,
+            "excludedDates": []
+          },
+          {
+            "startDate": "2026-12-23",
+            "endDate": "2026-12-23",
+            "weekdays": [
+              3
+            ],
+            "startTime": "12:00",
+            "endTime": null,
+            "excludedDates": []
+          },
+          {
+            "startDate": "2026-12-23",
+            "endDate": "2026-12-23",
+            "weekdays": [
+              3
+            ],
+            "startTime": "19:00",
+            "endTime": null,
+            "excludedDates": []
+          },
+          {
+            "startDate": "2026-12-26",
+            "endDate": "2026-12-26",
+            "weekdays": [
+              6
+            ],
+            "startTime": "11:00",
+            "endTime": null,
+            "excludedDates": []
+          },
+          {
+            "startDate": "2026-12-26",
+            "endDate": "2026-12-26",
+            "weekdays": [
+              6
+            ],
+            "startTime": "19:00",
+            "endTime": null,
+            "excludedDates": []
+          },
+          {
+            "startDate": "2026-12-29",
+            "endDate": "2026-12-29",
+            "weekdays": [
+              2
+            ],
+            "startTime": "12:00",
+            "endTime": null,
+            "excludedDates": []
+          },
+          {
+            "startDate": "2026-12-29",
+            "endDate": "2026-12-29",
+            "weekdays": [
+              2
+            ],
+            "startTime": "19:00",
+            "endTime": null,
+            "excludedDates": []
+          },
+          {
+            "startDate": "2026-12-30",
+            "endDate": "2026-12-30",
+            "weekdays": [
+              3
+            ],
+            "startTime": "12:00",
+            "endTime": null,
+            "excludedDates": []
+          },
+          {
+            "startDate": "2026-12-30",
+            "endDate": "2026-12-30",
+            "weekdays": [
+              3
+            ],
+            "startTime": "19:00",
+            "endTime": null,
+            "excludedDates": []
+          },
+          {
+            "startDate": "2027-01-02",
+            "endDate": "2027-01-02",
+            "weekdays": [
+              6
+            ],
+            "startTime": "11:00",
+            "endTime": null,
+            "excludedDates": []
+          },
+          {
+            "startDate": "2027-01-02",
+            "endDate": "2027-01-02",
+            "weekdays": [
+              6
+            ],
+            "startTime": "19:00",
+            "endTime": null,
+            "excludedDates": []
+          }
+        ],
+        "durationMinutes": 90,
+        "durationApproximate": true
+      },
+      "location": {
+        "city": "Sevilla",
+        "zoneId": "centro",
+        "venue": "Museo de Bellas Artes de Sevilla",
+        "address": "Plaza del Museo, 9",
+        "coordinates": {
+          "id": "01.41.MUN_410910593614",
+          "lat": 37.3926,
+          "lon": -5.9997,
+          "crs": "EPSG:4326",
+          "precision": "recinto",
+          "original": {
+            "crs": "EPSG:4326",
+            "order": "lat,lng",
+            "lat": 37.39263043908955,
+            "lng": -5.999709724603553
+          },
+          "sourceUrl": "https://www.cartociudad.es/geocoder/api/geocoder/candidates?q=Plaza%20del%20Museo%209%20Sevilla&limit=5",
+          "consultedOn": "2026-12-11",
+          "license": "CC BY 4.0",
+          "normalization": "Latitud y longitud en grados, redondeadas a cuatro decimales"
+        }
+      },
+      "price": {
+        "type": "free",
+        "amountMinor": 0,
+        "currency": "EUR",
+        "concept": null
+      },
+      "attendance": {
+        "reservationRequired": true,
+        "capacity": 14,
+        "conditions": "Reserva en la web del museo desde el 16 de diciembre a las 09:00."
+      },
+      "accessibility": {
+        "facts": [],
+        "contactUrl": "https://www.museosdeandalucia.es/web/museodebellasartesdesevilla/informacion-general"
+      },
+      "image": null,
+      "provenance": {
+        "kind": "real",
+        "source": "junta-navidad",
+        "sourceId": "visitas-juan-de-mesa",
+        "occurrence": "2026",
+        "sourceUrl": "https://www.juntadeandalucia.es/organismos/culturapatrimoniohistoricoydeporte/areas/cultura/museos-arte/programacion-actividades/paginas/programacion-navidad-2026.html",
+        "consultedOn": "2026-12-11",
+        "updatedOn": null,
+        "publishedOn": null
+      }
+    },
+    {
+      "id": "real:junta-navidad:2026:cuentos-tradicionales",
+      "title": "Cuentos tradicionales andaluces en Navidad",
+      "categoryId": "tradiciones-cultura-popular",
+      "description": "Sesión familiar de narración oral sobre tradiciones andaluzas.",
+      "tags": [],
+      "status": "scheduled",
+      "providerCategory": "Cuentacuentos",
+      "schedule": {
+        "timeZone": "Europe/Madrid",
+        "intervals": [
+          {
+            "startDate": "2026-12-27",
+            "endDate": "2026-12-27",
+            "weekdays": [
+              0
+            ],
+            "startTime": "12:00",
+            "endTime": null,
+            "excludedDates": []
+          }
+        ],
+        "durationMinutes": 60,
+        "durationApproximate": true
+      },
+      "location": {
+        "city": "Sevilla",
+        "zoneId": "parque-maria-luisa",
+        "venue": "Museo de Artes y Costumbres Populares de Sevilla",
+        "address": "Plaza de América, 3",
+        "coordinates": {
+          "id": "01.41.MUN_410910438302",
+          "lat": 37.372,
+          "lon": -5.9878,
+          "crs": "EPSG:4326",
+          "precision": "recinto",
+          "original": {
+            "crs": "EPSG:4326",
+            "order": "lat,lng",
+            "lat": 37.372006841422525,
+            "lng": -5.9877691840836995
+          },
+          "sourceUrl": "https://www.cartociudad.es/geocoder/api/geocoder/candidates?q=Plaza%20de%20America%203%20Sevilla&limit=5",
+          "consultedOn": "2026-12-11",
+          "license": "CC BY 4.0",
+          "normalization": "Latitud y longitud en grados, redondeadas a cuatro decimales"
+        }
+      },
+      "price": {
+        "type": "free",
+        "amountMinor": 0,
+        "currency": "EUR",
+        "concept": null
+      },
+      "attendance": {
+        "reservationRequired": false,
+        "capacity": 60,
+        "conditions": "Entrada libre hasta completar el aforo."
+      },
+      "accessibility": {
+        "facts": [],
+        "contactUrl": "https://www.museosdeandalucia.es/web/museodeartesycostumbrespopularesdesevilla/contacto"
+      },
+      "image": null,
+      "provenance": {
+        "kind": "real",
+        "source": "junta-navidad",
+        "sourceId": "cuentos-tradicionales",
+        "occurrence": "2026",
+        "sourceUrl": "https://www.juntadeandalucia.es/organismos/culturapatrimoniohistoricoydeporte/areas/cultura/museos-arte/programacion-actividades/paginas/programacion-navidad-2026.html",
+        "consultedOn": "2026-12-11",
+        "updatedOn": null,
+        "publishedOn": null
+      }
+    },
+    {
+      "id": "real:junta-navidad:2026:navidad-chef",
+      "title": "Taller familiar Navidad Chef",
+      "categoryId": "otras-actividades",
+      "description": "Taller familiar de elaboración de dulces navideños.",
+      "tags": [],
+      "status": "scheduled",
+      "providerCategory": "Talleres",
+      "schedule": {
+        "timeZone": "Europe/Madrid",
+        "intervals": [
+          {
+            "startDate": "2026-12-29",
+            "endDate": "2026-12-29",
+            "weekdays": [
+              2
+            ],
+            "startTime": "12:00",
+            "endTime": null,
+            "excludedDates": []
+          },
+          {
+            "startDate": "2026-12-30",
+            "endDate": "2026-12-30",
+            "weekdays": [
+              3
+            ],
+            "startTime": "12:00",
+            "endTime": null,
+            "excludedDates": []
+          }
+        ],
+        "durationMinutes": 90,
+        "durationApproximate": true
+      },
+      "location": {
+        "city": "Sevilla",
+        "zoneId": "parque-maria-luisa",
+        "venue": "Museo de Artes y Costumbres Populares de Sevilla",
+        "address": "Plaza de América, 3",
+        "coordinates": {
+          "id": "01.41.MUN_410910438302",
+          "lat": 37.372,
+          "lon": -5.9878,
+          "crs": "EPSG:4326",
+          "precision": "recinto",
+          "original": {
+            "crs": "EPSG:4326",
+            "order": "lat,lng",
+            "lat": 37.372006841422525,
+            "lng": -5.9877691840836995
+          },
+          "sourceUrl": "https://www.cartociudad.es/geocoder/api/geocoder/candidates?q=Plaza%20de%20America%203%20Sevilla&limit=5",
+          "consultedOn": "2026-12-11",
+          "license": "CC BY 4.0",
+          "normalization": "Latitud y longitud en grados, redondeadas a cuatro decimales"
+        }
+      },
+      "price": {
+        "type": "free",
+        "amountMinor": 0,
+        "currency": "EUR",
+        "concept": null
+      },
+      "attendance": {
+        "reservationRequired": true,
+        "capacity": 25,
+        "conditions": "Reserva previa. Consulta las instrucciones del programa oficial."
+      },
+      "accessibility": {
+        "facts": [],
+        "contactUrl": "https://www.museosdeandalucia.es/web/museodeartesycostumbrespopularesdesevilla/contacto"
+      },
+      "image": null,
+      "provenance": {
+        "kind": "real",
+        "source": "junta-navidad",
+        "sourceId": "navidad-chef",
+        "occurrence": "2026",
+        "sourceUrl": "https://www.juntadeandalucia.es/organismos/culturapatrimoniohistoricoydeporte/areas/cultura/museos-arte/programacion-actividades/paginas/programacion-navidad-2026.html",
+        "consultedOn": "2026-12-11",
+        "updatedOn": null,
+        "publishedOn": null
+      }
+    }
+  ]
+}

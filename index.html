@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="js/appearance.js"></script>
+  <title>Descubrir | CulturIA</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#27584a">
+  <link rel="icon" href="assets/marca/104-556.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/views.css">
+  <link rel="stylesheet" href="css/accessibility.css">
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/pwa.js"></script>
+</head>
+<body data-route="descubrir">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a id="retorno" class="back-link header-return" href="#descubrir" data-back hidden>
+        <span class="icon icon-back" aria-hidden="true"></span>
+        <span data-return-label>Volver a Descubrir</span>
+      </a>
+      <a id="marca" class="brand" href="#descubrir" data-section="descubrir">
+        <img src="assets/marca/104-556.svg" alt="CulturIA, Descubrir" width="189" height="48">
+      </a>
+      <nav class="navigation" aria-label="Navegación principal">
+        <a id="nav-descubrir" class="nav-link" href="#descubrir" data-section="descubrir" aria-current="page">
+          <span class="icon icon-compass" aria-hidden="true"></span>
+          Descubrir
+          <span class="icon icon-check" aria-hidden="true"></span>
+        </a>
+        <a id="nav-planificar" class="nav-link" href="#planificar" data-section="planificar">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 15l3 3 5-5"/>
+          </svg>
+          Planificar
+          <span class="icon icon-check" aria-hidden="true"></span>
+        </a>
+        <a id="nav-mi-espacio" class="nav-link" href="#mi-espacio" data-section="mi-espacio">
+          <span class="icon icon-bookmark" aria-hidden="true"></span>
+          Mi espacio
+          <span class="icon icon-check" aria-hidden="true"></span>
+        </a>
+      </nav>
+      <span class="header-location"><span class="icon icon-location" aria-hidden="true"></span> Sevilla</span>
+      <button id="ajustes" class="action" type="button" aria-haspopup="dialog" aria-controls="ajustes-dialogo">Ajustes</button>
+    </div>
+  </header>
+
+  <dialog id="ajustes-dialogo" class="card agenda-dialog" aria-labelledby="ajustes-titulo">
+    <header class="settings-head">
+      <h2 id="ajustes-titulo">Ajustes</h2>
+      <button id="ajustes-cerrar" class="action action-secondary" type="button" autofocus>Cerrar</button>
+    </header>
+    <div class="settings-body">
+      <section class="card settings-theme" aria-labelledby="apariencia">
+        <button id="apariencia" class="action action-secondary" type="button" aria-expanded="true" aria-controls="apariencia-panel">Apariencia</button>
+        <div id="apariencia-panel" class="appearance-panel">
+          <fieldset>
+            <legend>Tema</legend>
+            <div class="appearance-options">
+              <label><input id="apariencia-claro" type="radio" name="apariencia" value="light" checked> Claro</label>
+              <label><input id="apariencia-oscuro" type="radio" name="apariencia" value="dark"> Oscuro</label>
+              <button id="apariencia-restablecer" class="action action-secondary" type="button">Restablecer apariencia</button>
+            </div>
+          </fieldset>
+          <p id="apariencia-estado" role="status" aria-atomic="true"></p>
+        </div>
+      </section>
+      <section class="card">
+        <h3>Instalación</h3>
+        <p id="pwa-install-state" tabindex="-1" role="status">Puedes usar CulturIA en la web. Si tu navegador ofrece Instalar en su menú, puedes abrirla como una aplicación.</p>
+        <button id="pwa-install" type="button" class="action action-secondary" hidden>Instalar CulturIA</button>
+      </section>
+      <section class="card pwa-help">
+        <h3>Acceso sin conexión</h3>
+        <p id="ajustes-red"></p>
+        <p id="pwa-state" role="status" aria-atomic="true">Prepara la demostración con conexión para consultar actividades ficticias sin red.</p>
+        <div class="state-actions">
+          <button id="pwa-prepare" type="button" class="action action-primary" hidden>Preparar demostración</button>
+          <a id="ajustes-demo" class="action action-secondary" href="#descubrir">Ver demostración</a>
+        </div>
+        <details><summary>Qué puedo hacer sin conexión</summary>
+          <p>Con la demostración preparada puedes consultar y guardar actividades ficticias. Los eventos reales, la cartografía, la ubicación y las nuevas simulaciones de reserva requieren conexión.</p>
+        </details>
+      </section>
+      <details class="card"><summary>Privacidad</summary>
+        <p>Guardados, Agenda, apariencia y preferencias recordadas se conservan en este navegador. La ubicación es voluntaria y solo se usa en memoria.</p>
+        <p>Al cargar el mapa, el IGN recibe tu dirección IP y las cuadrículas visibles. CulturIA no le envía tu posición personal.</p>
+        <p>Las reservas son ficticias y se pierden al recargar o cerrar la pestaña.</p>
+      </details>
+    </div>
+  </dialog>
+  <main id="contenido" class="container main" tabindex="-1">
+    <div id="pwa-update" class="notice" role="status" hidden></div>
+    <div id="route-notice" class="notice route-notice" role="status"></div>
+    <div id="aviso-almacenamiento" class="notice storage-notice" hidden>
+      <span class="icon icon-info" aria-hidden="true"></span>
+      <div>
+        <strong id="rotulo-almacenamiento-demo">Demostración</strong>
+        <p id="texto-almacenamiento"></p>
+        <button id="reintentar-guardados" class="action action-secondary" type="button">Reintentar</button>
+      </div>
+    </div>
+    <div id="aviso-almacenamiento-real" class="notice storage-notice" hidden>
+      <span class="icon icon-info" aria-hidden="true"></span>
+      <div>
+        <strong>Eventos reales</strong>
+        <p id="texto-almacenamiento-real"></p>
+        <button id="reintentar-guardados-real" class="action action-secondary" type="button">Reintentar guardados reales</button>
+      </div>
+    </div>
+    <div id="live-status" class="visually-hidden" role="status" aria-atomic="true"></div>
+    <div id="live-guardados" class="visually-hidden" role="status" aria-atomic="true"></div>
+    <div id="live-ubicacion" class="visually-hidden" role="status" aria-atomic="true"></div>
+    <noscript><p class="notice">Activa JavaScript para navegar por esta versión de CulturIA.</p></noscript>
+    <div id="vista-descubrir" class="discover">
+      <header class="view-intro">
+        <h1 id="titulo-descubrir" tabindex="-1">Descubrir</h1>
+        <p>Encuentra tu próximo plan cultural.</p>
+        <nav class="catalog-selector" aria-label="Catálogo de actividades">
+          <a id="modo-real" class="action action-secondary" href="#descubrir/real">Eventos reales</a>
+          <a id="modo-demo" class="action action-secondary" href="#descubrir" aria-current="true">Demostración</a>
+        </nav>
+          <p class="demo-notice" id="aviso-demo">
+            <span class="icon icon-info" aria-hidden="true"></span>
+            <span id="texto-demo">Catálogo de demostración · Fecha de referencia: 10/12/2026 (Europe/Madrid).</span>
+          </p>
+          <form id="buscar" class="search-controls" role="search" aria-label="Buscar eventos">
+            <div class="field">
+              <label for="consulta">Buscar eventos</label>
+              <div class="search-field">
+                <span class="icon icon-search" aria-hidden="true"></span>
+                <input id="consulta" type="search" placeholder="Buscar eventos…" autocomplete="off">
+              </div>
+            </div>
+            <a id="abrir-filtros" class="action action-secondary" href="#filtros">
+              <span class="icon icon-filter" aria-hidden="true"></span><span id="rotulo-filtros">Filtros</span>
+            </a>
+          </form>
+        <a id="abrir-contexto" class="action action-secondary" href="#contexto">Buscar según mi disponibilidad</a>
+        <a id="abrir-planificar" class="action action-secondary" href="#planificar">Planificar</a>
+      </header>
+      <section id="recomendaciones" class="view-intro" aria-labelledby="titulo-recomendaciones" hidden>
+        <h2 id="titulo-recomendaciones" tabindex="-1">Sugeridas según tus preferencias</h2>
+        <div class="catalog-selector">
+          <a id="recomendaciones-editar" class="action action-secondary" href="#preferencias">Editar preferencias</a>
+          <button id="recomendaciones-pausar" class="action action-secondary" type="button">Pausar personalización</button>
+          <a id="recomendaciones-todos" href="#titulo-resultados">Todos los eventos</a>
+        </div>
+        <p id="recomendaciones-estado" role="status"></p>
+        <div id="recomendaciones-lista" class="context-grid"></div>
+      </section>
+      <div class="discover-layout">
+        <section class="card filters" aria-label="Filtros">
+          <h1 id="titulo-filtros" class="standalone-filters" tabindex="-1">Filtros</h1>
+          <h2 id="titulo-panel" class="sidebar-filters" tabindex="-1">Filtros</h2>
+          <p>Acota los eventos por categoría, fecha o ubicación.</p>
+          <p id="modo-filtros" class="catalog-context">Demostración</p>
+          <form id="form-filtros" novalidate>
+            <div class="filter-fields">
+              <div class="field filter-category">
+                <label for="categoria">Categoría</label>
+                <select id="categoria" name="category"><option value="">Todas las categorías</option></select>
+              </div>
+              <fieldset class="filter-date">
+                <legend>Fecha</legend>
+                <div class="date-options">
+                  <label><input type="radio" name="dateMode" value="any" checked> Cualquier fecha</label>
+                  <label><input type="radio" name="dateMode" value="today"> Hoy</label>
+                  <label><input type="radio" name="dateMode" value="weekend"> Este fin de semana</label>
+                  <label><input type="radio" name="dateMode" value="custom"> Elegir fecha</label>
+                </div>
+                <div class="field exact-date" id="fecha-concreta" hidden>
+                  <label for="fecha">Fecha concreta</label>
+                  <input id="fecha" name="date" type="date" aria-describedby="ayuda-fecha">
+                  <p id="ayuda-fecha">Indica día, mes y año en el formato que muestra el campo.</p>
+                  <p id="error-fecha" class="field-error" hidden>Introduce una fecha válida con día, mes y año.</p>
+                </div>
+              </fieldset>
+              <div class="field filter-zone">
+                <label for="ubicacion">Ubicación</label>
+                <select id="ubicacion" name="zone"><option value="">Toda Sevilla</option></select>
+              </div>
+            </div>
+            <div class="filter-actions">
+              <button id="aplicar" class="action action-primary" type="submit">Aplicar filtros</button>
+              <button id="limpiar" class="action action-secondary" type="button">Limpiar filtros</button>
+              <div id="cambios-pendientes" class="draft-actions" hidden>
+                <p>Cambios sin aplicar</p>
+                <button id="cancelar" class="action action-tertiary" type="button">Cancelar cambios</button>
+              </div>
+            </div>
+          </form>
+        </section>
+        <section class="discovery-results" aria-labelledby="titulo-resultados">
+          <p id="pwa-demo-ready" class="notice" data-ready="false">Demostración disponible sin conexión.</p>
+          <p id="consulta-real" hidden></p>
+          <div id="acciones-catalogo-real" class="state-actions" hidden>
+            <button type="button" class="action action-secondary" id="actualizar-catalogo-real">Actualizar catálogo real</button>
+          </div>
+          <ul id="chips" class="chips" aria-label="Filtros aplicados" hidden></ul>
+          <details class="location-panel card">
+            <summary id="ubicacion-titulo">Ubicación y distancias</summary>
+            <p id="ubicacion-ayuda">Si quieres, tu navegador puede facilitar tu ubicación para estimar distancias a los recintos. CulturIA la usa en esta página mientras la función está activa. Puedes elegir una zona sin compartirla.</p>
+            <div class="location-actions">
+              <button id="ubicacion-usar" class="action action-secondary" type="button" aria-describedby="ubicacion-ayuda">Usar mi ubicación</button>
+              <button id="ubicacion-dejar" class="action action-secondary" type="button" hidden>Dejar de usar mi ubicación</button>
+            </div>
+            <p id="ubicacion-estado" hidden></p>
+            <div id="ubicacion-criterio" hidden>
+              <p>En línea recta. No indica un itinerario ni el tiempo de desplazamiento.</p>
+            </div>
+          </details>
+          <div class="results-heading">
+            <h2 id="titulo-resultados" tabindex="-1">Eventos</h2>
+            <label class="field">Ordenar
+              <select id="orden" aria-describedby="ayuda-orden">
+                <option value="date">Fecha</option>
+                <option value="cheap">Menor precio</option>
+                <option value="expensive">Mayor precio</option>
+                <option value="near" disabled>Más cercanos</option>
+                <option value="recommended" disabled>Recomendaciones</option>
+              </select>
+            </label>
+            <details class="order-help"><summary>¿Cómo se ordenan?</summary>
+              <p id="ayuda-orden">Los precios sin confirmar o no comparables quedan al final al ordenar por precio. Más cercanos requiere ubicación voluntaria y distancias válidas. Las recomendaciones necesitan preferencias activas y coincidencias.</p>
+            </details>
+          </div>
+          <nav class="catalog-selector view-selector" aria-label="Vista de resultados">
+            <a class="action action-secondary" id="vista-lista" href="#descubrir" aria-current="true">Lista</a>
+            <a class="action action-secondary" id="activar-mapa" href="#mapa" aria-describedby="ayuda-mapa">Mapa</a>
+          </nav>
+          <p id="ayuda-mapa" class="map-note">Puedes ver la lista sin cargar cartografía.</p>
+          <section id="vista-mapa" class="map-view card" aria-labelledby="titulo-mapa" hidden>
+            <h2 id="titulo-mapa" tabindex="-1">Mapa de eventos</h2>
+            <p id="mapa-resumen"></p>
+            <div id="aviso-ign" hidden>
+              <p id="privacidad-ign">Al cargar el mapa, el IGN recibe tu dirección IP y las cuadrículas visibles. No enviamos tu posición personal. La autorización dura hasta que recargues o cierres esta página.</p>
+              <button type="button" class="action action-primary" id="cargar-ign" aria-describedby="privacidad-ign">Cargar mapa del IGN</button>
+            </div>
+            <p id="mapa-aviso-retorno" role="status" hidden>El elemento de origen ya no está disponible. Puedes elegir otro recinto o evento.</p>
+            <a id="mapa-saltar-lista" class="action action-secondary" href="#titulo-lista">Ir al listado equivalente</a>
+            <p id="mapa-estado" role="status" aria-atomic="true"></p>
+            <button type="button" class="action action-secondary" id="mapa-reintentar" hidden>Reintentar mapa</button>
+            <div class="map-toolbar" id="mapa-controles" role="group" aria-label="Navegar por el mapa" hidden>
+              <button type="button" class="action action-secondary" id="mapa-alejar" aria-label="Alejar mapa">−</button>
+              <button type="button" class="action action-secondary" id="mapa-acercar" aria-label="Acercar mapa">+</button>
+              <button type="button" class="action action-secondary" id="mapa-norte" aria-label="Mover mapa al norte">↑</button>
+              <button type="button" class="action action-secondary" id="mapa-sur" aria-label="Mover mapa al sur">↓</button>
+              <button type="button" class="action action-secondary" id="mapa-oeste" aria-label="Mover mapa al oeste">←</button>
+              <button type="button" class="action action-secondary" id="mapa-este" aria-label="Mover mapa al este">→</button>
+            </div>
+            <div id="mapa-lienzo" class="map-canvas" hidden></div>
+            <p class="map-attribution"><a href="https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf" rel="noreferrer">Mapa Base de España (IGNBaseSimplificado) · CC BY 4.0 scne.es</a></p>
+            <ul id="mapa-recintos" class="map-venues" aria-label="Recintos con punto verificado"></ul>
+            <section id="mapa-seleccion" class="map-selection" aria-labelledby="mapa-titulo-recinto" hidden>
+              <h3 id="mapa-titulo-recinto" tabindex="-1">Eventos del recinto</h3>
+              <p id="mapa-direccion"></p>
+              <ul id="mapa-eventos-recinto"></ul>
+              <button type="button" class="action action-secondary" id="mapa-cerrar-seleccion">Cerrar selección</button>
+            </section>
+          </section>
+          <h2 id="titulo-lista" tabindex="-1" hidden>Listado equivalente</h2>
+          <div id="estado-resultados" class="card result-state">
+            <p id="resultado-mensaje"><strong>Cargando eventos…</strong></p>
+            <p id="resultado-ayuda">Se conservan los criterios de búsqueda.</p>
+            <div class="loading-placeholder" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+            <div class="state-actions">
+              <button id="reintentar-listado" class="action action-primary" data-retry type="button" hidden>Volver a intentar</button>
+              <a id="modificar-filtros" class="action action-secondary" href="#filtros" hidden>Modificar filtros</a>
+              <a id="demo-desde-listado" class="action action-secondary" href="#descubrir" hidden>Ir a Demostración</a>
+              <button id="quitar-filtros" class="action action-secondary" type="button" hidden>Quitar filtros aplicados</button>
+            </div>
+          </div>
+          <div id="mensaje-descubrir"></div>
+          <div id="eventos" class="event-grid" aria-busy="true"></div>
+          <a id="descubrir-preferencias" class="action action-secondary" href="#preferencias">Preferencias culturales</a>
+        </section>
+      </div>
+    </div>
+
+    <section id="vista-planificar" class="planner" aria-labelledby="titulo-planificar" hidden>
+      <header class="view-intro">
+        <h1 id="titulo-planificar" tabindex="-1">Planifica tu día cultural</h1>
+        <p>Combina varias actividades.</p>
+      </header>
+      <div class="planner-layout">
+        <form id="plan-criterios" class="card planner-form" novalidate>
+          <div class="field">
+            <label for="plan-origen">Origen de las actividades</label>
+            <select id="plan-origen" aria-describedby="plan-origen-ayuda">
+              <option value="real">Eventos reales</option>
+              <option value="demo">Demostración</option>
+              <option value="scenario">Escenario ficticio</option>
+            </select>
+            <p id="plan-origen-ayuda"></p>
+          </div>
+          <div id="plan-cambio-origen" class="notice" hidden>
+            <p>Al cambiar de origen se descartan las propuestas y el borrador actuales.</p>
+            <div class="planner-actions">
+              <button id="plan-confirmar-origen" type="button" class="action action-primary">Cambiar y descartar</button>
+              <button id="plan-cancelar-origen" type="button" class="action action-secondary">Seguir aquí</button>
+            </div>
+          </div>
+          <button id="plan-ejemplo" class="action action-secondary" type="button" hidden>Cargar ejemplo guiado</button>
+          <fieldset id="plan-restricciones">
+            <legend>Criterios del plan</legend>
+            <div class="planner-fields">
+              <div class="field"><label for="plan-fecha">Día</label><input id="plan-fecha" name="date" type="date" required></div>
+              <div class="field"><label for="plan-desde">Desde</label><input id="plan-desde" name="start" type="time" required value="10:00"></div>
+              <div class="field"><label for="plan-hasta">Hasta</label><input id="plan-hasta" name="end" type="time" required value="14:00"></div>
+              <div class="field"><label for="plan-presupuesto">Presupuesto para entradas (€)</label><input id="plan-presupuesto" name="budgetMinor" inputmode="decimal" aria-describedby="plan-coste-ayuda"><p id="plan-coste-ayuda">Opcional. Solo entradas para todo el grupo.</p></div>
+              <div class="field"><label for="plan-asistentes">Asistentes</label><input id="plan-asistentes" name="groupSize" type="number" min="1" max="12" required value="1"></div>
+              <div class="field"><label for="plan-cantidad">Número de actividades</label><input id="plan-cantidad" name="count" type="number" min="1" max="4" required value="2"></div>
+              <div class="field"><label for="plan-margen">Margen entre actividades (min)</label><input id="plan-margen" name="marginMinutes" type="number" min="0" max="180" aria-describedby="plan-margen-ayuda"><p id="plan-margen-ayuda">Opcional. Es un margen elegido, no un tiempo de trayecto.</p></div>
+              <div class="field"><label for="plan-zona">Zona obligatoria</label><select id="plan-zona" name="requiredZone"><option value="">Cualquier zona</option></select></div>
+            </div>
+          </fieldset>
+          <fieldset id="plan-preferencias">
+            <legend>Intereses culturales</legend>
+            <p>Prioriza tus intereses, sin excluir otras categorías.</p>
+            <div id="plan-intereses" class="planner-interests"></div>
+          </fieldset>
+          <div id="plan-errores" class="notice" hidden></div>
+          <div class="planner-actions">
+            <button id="plan-usar-preferencias" class="action action-secondary" type="button" hidden>Usar mis preferencias</button>
+            <button id="plan-generar" class="action action-primary" type="submit">Buscar planes</button>
+            <button id="plan-restablecer" class="action action-secondary" type="button">Restablecer criterios</button>
+            <button id="plan-cancelar" class="action action-secondary" type="button" hidden>Cancelar búsqueda</button>
+            <button id="plan-reintentar" class="action action-secondary" type="button" hidden>Reintentar catálogo</button>
+          </div>
+        </form>
+        <dialog class="card agenda-dialog" id="plan-restablecer-dialogo" aria-labelledby="plan-restablecer-titulo">
+          <h2 id="plan-restablecer-titulo">¿Restablecer criterios?</h2>
+          <p>Se descartarán las propuestas y los borradores del plan actual. Guardados, Agenda y Preferencias se conservarán.</p>
+          <div class="planner-actions">
+            <button class="action action-secondary" id="plan-mantener" type="button" autofocus>Conservar el plan</button>
+            <button class="action action-primary" id="plan-reiniciar" type="button">Restablecer y descartar</button>
+          </div>
+        </dialog>
+        <section id="plan-resultados" class="planner-results" aria-labelledby="plan-titulo-resultados">
+          <h2 id="plan-titulo-resultados" tabindex="-1">Propuestas de planes</h2>
+          <p id="plan-estado" role="status" aria-atomic="true"></p>
+          <div id="plan-salida"></div>
+        </section>
+      </div>
+    </section>
+
+    <section id="vista-detalle" aria-labelledby="titulo-detalle" hidden>
+      <header class="view-intro">
+        <div id="detalle-etiquetas" class="tags" hidden></div>
+        <h1 id="titulo-detalle" tabindex="-1">Detalle del evento</h1>
+      </header>
+      <div id="estado-detalle" class="card result-state">
+        <p id="modo-detalle" class="catalog-context"></p>
+        <p id="detalle-mensaje"></p>
+        <div class="state-actions">
+          <button id="reintentar-detalle" class="action action-primary" data-retry type="button" hidden>Volver a intentar</button>
+          <a id="demo-desde-detalle" class="action action-secondary" href="#descubrir" hidden>Ir a Demostración</a>
+          <a id="recuperar-detalle" class="action action-secondary" href="#descubrir" data-back hidden>Ir a Descubrir</a>
+        </div>
+      </div>
+      <p id="detalle-consulta-real" hidden></p>
+      <div id="detalle-contenido"></div>
+      <p id="detalle-distancia" class="card" hidden></p>
+      <div class="detail-tools">
+      <div id="acciones-detalle" class="detail-actions" hidden><div id="mensaje-detalle"></div></div>
+      <button id="anadir-agenda" class="action action-secondary" type="button" hidden>Añadir a mi agenda</button>
+      <a id="abrir-reserva" class="action action-secondary" href="#reserva" hidden>Simular reserva de entradas</a>
+      </div>
+    </section>
+
+    <section id="vista-reserva" aria-labelledby="titulo-reserva" hidden>
+      <header class="view-intro">
+        <h1 id="titulo-reserva" tabindex="-1">Reserva simulada</h1>
+        <p>Demostración · Sin pagos, entradas ni plazas reales.</p>
+      </header>
+      <p id="reserva-estado" role="status" aria-atomic="true"></p>
+      <div id="mensaje-reserva"></div>
+      <div id="reserva-contenido" class="reservation-grid"></div>
+      <a id="reserva-volver" class="action action-secondary" href="#descubrir" data-back>Volver a Descubrir</a>
+    </section>
+
+    <section id="vista-mi-espacio" aria-labelledby="titulo-mi-espacio" hidden>
+      <header class="view-intro">
+        <h1 id="titulo-mi-espacio" tabindex="-1">Mi espacio</h1>
+        <nav class="catalog-selector" aria-label="Contenido de Mi espacio">
+          <a id="vista-guardados" class="action action-secondary" href="#mi-espacio" aria-current="true">Guardados</a>
+          <a id="abrir-agenda" class="action action-secondary" href="#agenda">Agenda</a>
+          <a id="abrir-preferencias" class="action action-secondary" href="#preferencias">Preferencias</a>
+        </nav>
+        <nav class="catalog-selector space-origin" aria-label="Catálogo de guardados">
+          <a id="guardados-modo-real" class="action action-secondary" href="#mi-espacio/real">Eventos reales</a>
+          <a id="guardados-modo-demo" class="action action-secondary" href="#mi-espacio">Demostración</a>
+        </nav>
+      </header>
+      <div id="mensaje-mi-espacio"></div>
+      <section class="saved-group" aria-labelledby="grupo-guardados-demo">
+        <h3 id="grupo-guardados-demo">Demostración</h3>
+        <p class="saved-count" id="recuento-guardados"></p>
+        <p id="estado-guardados"></p>
+        <button id="reintentar-fichas" class="action action-secondary" data-retry="demo" type="button" hidden>Volver a intentar cargar las fichas de demostración</button>
+        <div id="guardados" class="event-grid saved-grid" data-mode="demo"></div>
+        <a id="salir-mi-espacio" class="action action-secondary saved-exit" href="#descubrir">Descubrir eventos</a>
+      </section>
+      <section class="saved-group" aria-labelledby="grupo-guardados-real">
+        <h3 id="grupo-guardados-real">Eventos reales</h3>
+        <p class="saved-count" id="recuento-guardados-real"></p>
+        <p id="estado-guardados-real"></p>
+        <button id="reintentar-fichas-real" class="action action-secondary" data-retry="real" type="button" hidden>Volver a intentar cargar las fichas reales</button>
+        <div id="guardados-real" class="event-grid saved-grid" data-mode="real"></div>
+        <a id="salir-mi-espacio-real" class="action action-secondary saved-exit" href="#descubrir/real">Descubrir eventos reales</a>
+      </section>
+      <div class="notice space-notice">
+        <span class="icon icon-info" aria-hidden="true"></span>
+        <div><strong>No necesitas una cuenta</strong>
+          <p>Los guardados se conservan en este navegador, perfil y dirección mientras estén disponibles los datos del sitio.</p>
+        </div>
+      </div>
+    </section>
+    <section id="vista-agenda" aria-labelledby="titulo-agenda" hidden>
+      <header class="view-intro">
+        <h1 id="titulo-agenda" tabindex="-1">Mi espacio<span class="visually-hidden"> · Agenda</span></h1>
+        <nav class="catalog-selector" aria-label="Contenido de Mi espacio">
+          <a id="agenda-guardados" class="action action-secondary" href="#mi-espacio">Guardados</a>
+          <a id="agenda-actual" class="action action-secondary" href="#agenda" aria-current="true">Agenda</a>
+          <a id="agenda-preferencias" class="action action-secondary" href="#preferencias">Preferencias</a>
+        </nav>
+        <div class="catalog-selector space-origin" role="group" aria-label="Origen de la agenda" id="agenda-origen">
+          <button type="button" class="action action-secondary" data-origin="real">Eventos reales</button>
+          <button type="button" class="action action-secondary" data-origin="demo">Demostración</button>
+          <button type="button" class="action action-tertiary" data-origin="trial">Ensayo de agenda</button>
+        </div>
+      </header>
+      <div class="agenda-grid">
+        <p id="agenda-contexto"></p>
+        <p id="agenda-estado" role="status" aria-atomic="true"></p>
+        <div id="agenda-contenido" class="agenda-grid"></div>
+      </div>
+    </section>
+    <section id="vista-preferencias" class="planner" aria-labelledby="titulo-preferencias" hidden>
+      <header class="view-intro">
+        <h1 id="titulo-preferencias" tabindex="-1">Mi espacio<span class="visually-hidden"> · Preferencias culturales</span></h1>
+        <nav class="catalog-selector" aria-label="Mi espacio">
+          <a id="preferencias-guardados" class="action action-secondary" href="#mi-espacio">Guardados</a>
+          <a id="preferencias-agenda" class="action action-secondary" href="#agenda">Agenda</a>
+          <a id="preferencias-actual" class="action action-secondary" href="#preferencias" aria-current="page">Preferencias</a>
+        </nav>
+        <nav class="catalog-selector space-origin" aria-label="Origen de las preferencias">
+          <a class="action action-secondary" id="preferencias-real" href="#preferencias/real">Eventos reales</a>
+          <a class="action action-secondary" id="preferencias-demo" href="#preferencias">Demostración</a>
+        </nav>
+      </header>
+      <h2>Tus preferencias culturales</h2>
+      <p id="preferencias-estado" role="status" aria-atomic="true"></p>
+      <dl id="preferencias-vigente" class="card" hidden></dl>
+      <div class="catalog-selector">
+        <button id="preferencias-activar" class="action action-secondary" type="button" role="switch" aria-checked="false" aria-labelledby="nombre-interruptor" hidden>
+          <span id="nombre-interruptor">Recomendaciones personalizadas</span>
+          <span class="switch-track" aria-hidden="true"></span><span id="estado-interruptor"></span>
+        </button>
+        <button id="preferencias-olvidar" class="action action-secondary" type="button" hidden>Dejar de recordar</button>
+        <button id="preferencias-editar" class="action action-primary" type="button">Elegir intereses</button>
+        <button id="preferencias-eliminar" class="action action-secondary" type="button" hidden>Eliminar preferencias</button>
+      </div>
+      <form id="preferencias-form" class="card context-form" hidden novalidate>
+        <fieldset><legend>¿Qué cultura te interesa? <span id="cuenta-categorias"></span></legend><div id="preferencias-categorias" class="context-options"></div></fieldset>
+        <fieldset><legend>¿Qué zonas prefieres? <span id="cuenta-zonas"></span></legend><div id="preferencias-zonas" class="context-options"></div></fieldset>
+        <div class="context-grid">
+          <div class="field"><label for="preferencias-presupuesto">Presupuesto habitual por persona (€)</label><input id="preferencias-presupuesto" name="budget" inputmode="decimal"></div>
+          <div class="field">
+            <label for="duracion-opcion">Duración ideal del evento</label>
+            <select id="duracion-opcion" aria-describedby="ayuda-duracion">
+              <option value="">Sin preferencia</option>
+              <option value="30">30 min</option><option value="60">1 h</option>
+              <option value="90">1 h y media</option><option value="120">2 h</option>
+              <option value="180">3 h</option><option value="custom">Personalizar</option>
+            </select>
+            <div id="duracion-personal" hidden>
+              <label for="preferencias-duracion">Duración en minutos (15–480)</label>
+              <input id="preferencias-duracion" name="duration" type="number" min="15" max="480">
+            </div>
+            <p id="ayuda-duracion">Se priorizan actividades que no superen esta duración. Puedes seguir viendo otras propuestas.</p>
+          </div>
+        </div>
+        <p id="preferencias-error" role="alert" tabindex="-1" hidden></p>
+        <label><input name="remember" type="checkbox"> Guardar en este navegador para este catálogo</label>
+        <div class="catalog-selector">
+          <button class="action action-primary" type="submit">Guardar preferencias</button>
+          <button id="preferencias-cancelar" class="action action-secondary" type="button">Cancelar edición</button>
+        </div>
+      </form>
+      <button id="preferencias-reintentar" type="button" class="action action-secondary" hidden>Reintentar lectura</button>
+    </section>
+    <section id="vista-contexto" class="planner" aria-labelledby="titulo-contexto" hidden>
+      <header class="view-intro">
+        <h1 id="titulo-contexto" tabindex="-1">Buscar según mi disponibilidad</h1>
+        <p>Una actividad para tu tiempo libre.</p>
+        <nav class="catalog-selector" aria-label="Catálogo de actividades">
+          <a class="action action-secondary" id="contexto-real" href="#contexto/real">Eventos reales</a>
+          <a class="action action-secondary" id="contexto-demo" href="#contexto">Demostración</a>
+        </nav>
+        <p id="contexto-origen"></p>
+      </header>
+      <div class="planner-layout">
+      <form id="contexto-form" class="card context-form" novalidate>
+        <h2>Tu disponibilidad</h2>
+        <div class="context-grid">
+          <div class="field"><label for="contexto-date">Día</label><input name="date" id="contexto-date" type="date"></div>
+          <div class="field"><label for="contexto-start">Desde (opcional)</label><input name="start" id="contexto-start" type="time"></div>
+          <div class="field"><label for="contexto-end">Hasta (opcional)</label><input name="end" id="contexto-end" type="time"></div>
+          <div class="field"><label for="contexto-duration">Duración máxima (min)</label><input name="duration" id="contexto-duration" type="number" min="15" max="480"></div>
+          <div class="field"><label for="contexto-budget">Presupuesto total (€)</label><input name="budget" id="contexto-budget" inputmode="decimal"></div>
+          <div class="field"><label for="contexto-zone">Zona</label><select name="zone" id="contexto-zone"><option value="">Cualquier zona</option></select></div>
+        </div>
+        <fieldset id="contexto-categories" tabindex="-1"><legend>Filtrar por categoría (opcional)</legend><div id="contexto-categorias" class="context-options"></div></fieldset>
+        <details id="contexto-mas">
+          <summary>Más opciones <span id="contexto-resumen-mas"></span></summary>
+          <div class="field"><label for="contexto-group">Asistentes</label><input name="group" id="contexto-group" type="number" min="1" max="12" value="1"></div>
+        </details>
+        <p id="contexto-afinidad"></p>
+        <div class="catalog-selector">
+          <button class="action action-primary" type="submit">Buscar actividades</button>
+          <button id="contexto-usar-preferencias" class="action action-secondary" type="button" hidden>Usar mis preferencias</button>
+          <button id="contexto-quitar-afinidad" class="action action-secondary" type="button" hidden>Quitar orden por preferencias</button>
+          <button id="contexto-reintentar" class="action action-secondary" type="button" hidden>Reintentar lectura</button>
+          <a id="contexto-planificar" href="#planificar">Planificar varias actividades</a>
+        </div>
+      </form>
+      <div class="planner-results">
+      <p id="contexto-estado" role="status" aria-atomic="true"></p>
+      <div id="contexto-errores" class="form-error"></div>
+      <div id="contexto-aviso" class="visually-hidden" role="status" aria-atomic="true"></div>
+      <h2 id="contexto-resultados" tabindex="-1" hidden>Actividades para ti</h2>
+      <div id="contexto-lista" class="context-grid"></div>
+      <button id="contexto-editar" class="action action-secondary" type="button" hidden>Editar criterios</button>
+      </div>
+      </div>
+    </section>
+    <dialog id="detalle-preferencias-dialogo" aria-labelledby="detalle-preferencias-titulo" class="card agenda-dialog">
+      <h2 id="detalle-preferencias-titulo" tabindex="-1">Revisar preferencias</h2>
+      <form id="detalle-preferencias-form" class="context-form">
+        <div id="detalle-preferencias-opciones" class="context-form"></div>
+        <div class="catalog-selector">
+          <button id="detalle-preferencias-confirmar" class="action action-primary" type="submit">Confirmar selección</button>
+          <button id="detalle-preferencias-cancelar" class="action action-secondary" type="button">Volver</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="agenda-dialogo" aria-labelledby="agenda-dialogo-titulo" class="card agenda-dialog">
+      <h2 id="agenda-dialogo-titulo" tabindex="-1">Revisar agenda</h2>
+      <p id="agenda-dialogo-estado" role="status" aria-atomic="true"></p>
+      <div id="agenda-dialogo-contenido" class="agenda-grid"></div>
+      <button id="agenda-dialogo-volver" class="action action-secondary" type="button">Volver</button>
+    </dialog>
+    <div id="mensaje-guardados" class="notice saved-feedback" hidden>
+      <p id="texto-guardados"></p>
+      <button id="deshacer" class="action action-secondary" type="button" hidden>Deshacer</button>
+    </div>
+  </main>
+</body>
+</html>

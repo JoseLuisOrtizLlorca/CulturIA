@@ -1,0 +1,51 @@
+.skip-link {
+  position: fixed;
+  z-index: 2;
+  inset: var(--space-8) auto auto var(--space-8);
+  display: block;
+  min-height: var(--size-target);
+  padding: var(--gap-control);
+  transform: translateY(calc(-100% - var(--space-8)));
+  background: var(--surface-default);
+  color: var(--link);
+}
+.skip-link:focus { transform: none; }
+
+html { scroll-padding-block: var(--space-8) calc(var(--nav-overlay, var(--size-bottom-nav)) + var(--space-8)); }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+:focus-visible, main:focus, h1:focus, h2[tabindex]:focus, .field input[aria-invalid="true"]:focus {
+  outline: var(--border-focus) solid var(--focus-ring);
+  outline-offset: var(--border-focus);
+}
+.site-header :focus-visible { outline-color: var(--focus-on-dark); }
+.action-primary:focus-visible,
+.nav-link[aria-current]:focus-visible {
+  outline-color: var(--focus-ring);
+  box-shadow: 0 0 0 var(--border-focus) var(--focus-gap);
+}
+
+@media (min-width: 64rem), (max-height: 24rem) {
+  html { scroll-padding-block-end: var(--space-8); }
+}
+@media (max-width: 63.999rem) {
+  .navigation :focus-visible { outline-color: var(--focus-ring); }
+}
+@media (forced-colors: active) {
+  .icon:not(svg) { forced-color-adjust: none; background-color: currentColor; }
+  .nav-link[aria-current] { border-color: Highlight; }
+  :focus-visible, .site-header :focus-visible { outline-color: Highlight; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html, dialog, .main { scroll-behavior: auto; }
+}

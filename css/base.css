@@ -1,0 +1,32 @@
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  overflow-wrap: anywhere;
+  min-width: 0;
+  margin: 0;
+  background: var(--surface-canvas);
+  color: var(--text-primary);
+  font: 1rem/1.5 var(--font-body);
+}
+
+h1, h2, h3, p, figure, dl, dd { margin: 0; }
+h1 {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 600;
+  font-variation-settings: "SOFT" 0, "WONK" 1;
+  line-height: 1.2857;
+}
+h2 { font-size: 1.25rem; font-weight: 600; line-height: 1.4; }
+h3 { font-size: 1.125rem; font-weight: 600; line-height: 1.4444; }
+strong, dt { font-weight: 600; }
+img { display: block; max-width: 100%; }
+a { color: var(--link); }
+
+@media (min-width: 40rem) {
+  h1 { font-size: 2rem; line-height: 1.25; }
+}
+@media (min-width: 64rem) {
+  h1 { font-size: 2.25rem; line-height: 1.2222; }
+}
