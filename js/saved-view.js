@@ -159,15 +159,15 @@ export function createSavedView({ currentEntry, catalog, announce, focus, headin
     const remove = before.ids.includes(id);
     const position = remove ? positionOf(before.ids, id) : undefined;
     const after = remove ? store.remove(id) : store.save(id);
-    if (remove) undo = { id, position, mode, scope: currentEntry().route };
+    undo = remove ? { id, position, mode, scope: currentEntry().route } : null;
     const action = remove ? "remove" : "save";
     message = confirmation(action, after.phase === "ready");
     messageTone = after.phase === "ready" ? "success" : "warning";
     messageAnchor = button.id;
     refresh();
-    if (remove && currentEntry().route === "mi-espacio") {
-      const replacement = focusAt(position.index, false, mode);
-      if (document.activeElement !== replacement) focus(replacement);
+    if (remove) {
+      focus(undoButton);
+      undoButton.scrollIntoView({ block: "nearest" });
     }
     announce(message);
   }

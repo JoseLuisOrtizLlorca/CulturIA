@@ -2,7 +2,7 @@ import { eventCount } from "./format.js";
 import { reservationFragment, routeFragment, routes, startRouter } from "./router.js";
 import { fetchCatalog } from "./catalog.js";
 import { calendarLabel, element, eventCard, eventDetail, tagsFor } from "./components.js";
-import { emptyFilters, sameFilters, selectEvents, validDate } from "./filters.js";
+import { emptyFilters, sameFilters, selectEvents, validDate, validRange, dateBounds } from "./filters.js";
 import { state } from "./state.js";
 import { modeLabels } from "./catalog-modes.js";
 import { madridNow, realStatus } from "./real-dates.js";
@@ -26,6 +26,7 @@ const navigation = document.querySelector(".navigation");
 const brand = byId("marca");
 const form = byId("form-filtros");
 const query = byId("consulta");
+const dateEndInput = byId("fecha-fin");
 const dateInput = byId("fecha");
 const locationStart = byId("ubicacion-usar");
 const locationStop = byId("ubicacion-dejar");
@@ -98,7 +99,7 @@ const consultation = new Intl.DateTimeFormat("es-ES", {
   dateStyle: "short", timeStyle: "short", timeZone: "Europe/Madrid",
 });
 const dateLabels = { today: "Hoy", weekend: "Este fin de semana" };
-const catalogConsultation = data => `Catálogo de CulturIA ${data.catalogVersion}. Última consulta válida: ${consultation.format(data.loadedAt)} (Madrid). Confirma las condiciones con el organizador.`;
+const catalogConsultation = data => `Junta de Andalucía · Consulta del ${calendarLabel(data.source.consultedOn, true)}. Actualización manual. Versión ${data.catalogVersion}. Carga local del ${consultation.format(data.loadedAt)}.`;
 
 let savedAnnouncement;
 function announceSaved(message) {
@@ -256,21 +257,30 @@ function moveFocus(context, allowDeferral = true) {
   focus(viewHeading());
 }
 
-function markDateInvalid(invalid) {
+function markDateInvalid(invalid, target = dateInput, message = "Introduce una fecha válida con día, mes y año.") {
   byId("error-fecha").hidden = !invalid;
-  dateInput.toggleAttribute("aria-invalid", invalid);
-  if (invalid) dateInput.setAttribute("aria-invalid", "true");
-  dateInput.setAttribute("aria-describedby", invalid ? "ayuda-fecha error-fecha" : "ayuda-fecha");
+  byId("error-fecha").textContent = message;
+  for (const field of [dateInput, dateEndInput]) {
+    const error = invalid && target === field;
+    if (error) field.setAttribute("aria-invalid", "true");
+    else field.removeAttribute("aria-invalid");
+    field.setAttribute("aria-describedby", error ? "ayuda-fecha error-fecha" : "ayuda-fecha");
+  }
 }
 
 function showDraft() {
-  const { category, zone, dateMode, date } = criteria().draft;
+  const { category, zone, dateMode, date, dateEnd = "" } = criteria().draft;
   form.elements.category.value = category;
   form.elements.zone.value = zone;
   form.elements.dateMode.value = dateMode;
   if (dateInput.value !== date) dateInput.value = date;
-  byId("fecha-concreta").hidden = dateMode !== "custom";
-  dateInput.required = dateMode === "custom";
+  const range = dateMode === "range";
+  byId("fecha-concreta").hidden = !range && dateMode !== "custom";
+  dateInput.labels[0].textContent = range ? "Desde (incluido)" : "Fecha concreta";
+  dateEndInput.labels[0].hidden = dateEndInput.hidden = !range;
+  if (dateEndInput.value !== dateEnd) dateEndInput.value = dateEnd;
+  dateEndInput.required = range;
+  dateInput.required = range || dateMode === "custom";
   byId("cambios-pendientes").hidden = sameFilters(criteria().draft, criteria().applied);
 }
 
@@ -292,11 +302,11 @@ function fillOptions(catalog) {
 }
 
 function renderChips() {
-  const { category, zone, dateMode, date } = criteria().applied;
+  const { category, zone, dateMode, date, dateEnd = "" } = criteria().applied;
   const data = state.catalog.data;
   const labels = [
     ["category", category && data?.categoriesById.get(category)],
-    ["dateMode", dateMode === "custom" ? calendarLabel(date) : dateLabels[dateMode]],
+    ["dateMode", dateMode === "range" ? calendarLabel(date, true) + " – " + calendarLabel(dateEnd, true) : dateMode === "custom" ? calendarLabel(date) : dateLabels[dateMode]],
     ["zone", zone && data?.zonesById.get(zone)],
   ].filter(([, label]) => label);
   const items = labels.map(([key, label]) => {
@@ -349,6 +359,7 @@ function renderResults(updateMap = true) {
   if (state.mode === "real") displayedDay = madridNow(now).date;
   const events = ready ? selectEvents(data, criteria().query, criteria().applied, now) : [];
   const real = state.mode === "real";
+  const bounds = real ? dateBounds(criteria().applied, displayedDay) : [];
   const emptyCatalog = ready && real && !data.events.length;
   const exhausted = ready && real && !emptyCatalog && !selectEvents(data, "", emptyFilters(), now).length;
   const list = byId("eventos");
@@ -369,7 +380,7 @@ function renderResults(updateMap = true) {
     personal.setProximity(false);
   }
   sortResults(results, order.value, ranked);
-  if (updateMap) mapView.render(state.entry, results.map(row => row.event), phase);
+  if (updateMap) mapView.render(state.entry, results.map(row => row.event), phase, bounds);
   const status = byId("estado-resultados");
   status.hidden = ready && events.length > 0;
   status.dataset.kind = ready ? "empty" : phase;
@@ -388,7 +399,7 @@ function renderResults(updateMap = true) {
   list.setAttribute("aria-busy", String(phase === "loading" || phase === "idle"));
   saved.beforeListingReplaced();
   list.replaceChildren(...results.map(({ event, distance }) => {
-    const card = eventCard(event, data, "descubrir", now);
+    const card = eventCard(event, data, "descubrir", now, bounds);
     if (point) card.querySelector(".event-actions").before(
       element("p", "event-distance", distanceLabel(distance, point.accuracy)),
     );
@@ -423,9 +434,6 @@ function renderDetail() {
   const content = byId("detalle-contenido");
   content.setAttribute("aria-busy", String(!missing && ["idle", "loading"].includes(phase)));
   content.replaceChildren(...(found ? [eventDetail(event, data)] : []));
-  const consulted = byId("detalle-consulta-real");
-  consulted.hidden = !found || state.mode !== "real";
-  if (!consulted.hidden) consulted.textContent = catalogConsultation(data);
   saved.displayDetail(found ? event : null);
   byId("anadir-agenda").hidden = !found;
   const reservationLink = byId("abrir-reserva");
@@ -502,12 +510,11 @@ function showCatalogMetadata() {
   const { data, phase } = state.catalog;
   const label = byId("texto-demo");
   label.textContent = state.mode === "demo"
-    ? (data ? "Actividades ficticias · 10/12/2026 (Madrid)" : "Catálogo de demostración · Fecha de referencia: 10/12/2026 (Europe/Madrid).")
-    : data ? `Selección de la Junta de Andalucía. Consulta del lote: ${calendarLabel(data.source.consultedOn, true)}. Actualización manual. Hoy: ${calendarLabel(madridNow().date, true)} (Europe/Madrid).`
-      : "Eventos reales · Catálogo local de actualización manual (Europe/Madrid).";
+    ? (data ? "Actividades ficticias · Día de referencia: 10/12/2026" : "Catálogo de demostración · Fecha de referencia: 10/12/2026.")
+    : "Eventos reales · Confirma la disponibilidad en la ficha oficial.";
   const consulted = byId("consulta-real");
   consulted.hidden = state.mode !== "real" || phase !== "ready" || !data?.loadedAt;
-  if (!consulted.hidden) consulted.textContent = catalogConsultation(data);
+  if (!consulted.hidden) consulted.querySelector("p").textContent = catalogConsultation(data);
   byId("acciones-catalogo-real").hidden = state.mode !== "real" || phase === "error";
   const dictionaries = data ?? { categoriesById: [], zonesById: [] };
   fillOptions(dictionaries);
@@ -604,15 +611,16 @@ function applyCriteria(prefix = "") {
 
 function editFilter(event) {
   const { name, value } = event.target;
-  if (name === "date") {
-    criteria().draft.date = value;
+  if (name === "date" || name === "dateEnd") {
+    criteria().draft[name] = value;
     if (validDate(value)) markDateInvalid(false);
     byId("cambios-pendientes").hidden = sameFilters(criteria().draft, criteria().applied);
     return;
   }
   if (!["category", "zone", "dateMode"].includes(name)) return;
   criteria().draft[name] = value;
-  if (name === "dateMode" && value !== "custom") {
+  if (name === "dateMode" && value !== "range") criteria().draft.dateEnd = "";
+  if (name === "dateMode" && !["custom", "range"].includes(value)) {
     criteria().draft.date = "";
     markDateInvalid(false);
   }
@@ -732,17 +740,25 @@ byId("buscar").addEventListener("submit", (event) => {
 });
 form.addEventListener("change", editFilter);
 dateInput.addEventListener("input", editFilter);
+dateEndInput.addEventListener("input", editFilter);
 form.addEventListener("submit", (event) => {
   event.preventDefault();
   const date = dateInput.value;
-  if (criteria().draft.dateMode === "custom" && (!validDate(date) || dateInput.validity.badInput)) {
+  const range = criteria().draft.dateMode === "range";
+  if ((range || criteria().draft.dateMode === "custom") && (!validDate(date) || dateInput.validity.badInput)) {
     markDateInvalid(true);
     focus(dateInput);
     return;
   }
+  if (range && !validRange(date, dateEndInput.value)) {
+    markDateInvalid(true, dateEndInput, validDate(dateEndInput.value)
+      ? "La fecha final debe ser igual o posterior a la inicial." : "Indica una fecha final válida.");
+    focus(dateEndInput);
+    return;
+  }
   const pendingReturn = state.entry.route === "filtros" && !desktop.matches;
   if (criteria().draft.zone !== criteria().applied.zone && criteria().draft.zone) personal.discard();
-  criteria().applied = { ...criteria().draft, date: criteria().draft.dateMode === "custom" ? date : "" };
+  criteria().applied = { ...criteria().draft, dateEnd: range ? dateEndInput.value : "", date: range || criteria().draft.dateMode === "custom" ? date : "" };
   resetDraft();
   const feedback = applyCriteria("Filtros aplicados. ");
   if (pendingReturn) {
@@ -769,6 +785,7 @@ chips.addEventListener("click", (event) => {
   criteria().draft[key] = defaults[key];
   if (key === "dateMode") {
     criteria().applied.date = "";
+    criteria().applied.dateEnd = criteria().draft.dateEnd = "";
     criteria().draft.date = "";
     markDateInvalid(false);
   }
@@ -782,10 +799,6 @@ byId("quitar-filtros").addEventListener("click", () => {
   resetDraft();
   applyCriteria();
   focus(query);
-});
-byId("mapa-saltar-lista").addEventListener("click", (event) => {
-  event.preventDefault();
-  focus(byId("titulo-lista"));
 });
 byId("modificar-filtros").addEventListener("click", (event) => {
   if (state.entry.route === "filtros" && desktop.matches) {

@@ -372,7 +372,6 @@ body[data-route="mi-espacio"] .header-location { display: none; }
   position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
 }
 #pwa-demo-ready[data-ready="false"], #abrir-planificar { display: none; }
-#descubrir-preferencias { border: 0; background: transparent; padding-inline: 0; text-decoration: underline; }
 #descubrir-preferencias, #abrir-contexto { min-height: 2.75rem; }
 #vista-descubrir summary { cursor: pointer; padding-block: .5rem; }
 .location-panel.card { padding: .25rem .875rem; display: block; }
@@ -625,3 +624,59 @@ body[data-route="mi-espacio"] .header-location { display: none; }
   body[data-route="detalle"] .brand { flex: 0 1 clamp(5rem, 28vw, 7rem); }
   body[data-route="detalle"] .brand img { width: 100%; }
 }
+
+/* L8 · Acciones contextuales y separación entre catálogo y actividad. */
+.discover-links { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1rem; }
+.discover-links .action, #plan-preferencias { min-height: 2.75rem; display: inline-flex; align-items: center; }
+.location-panel .field { max-width: 100%; }
+.location-panel select { min-width: 0; max-width: 100%; }
+.event-when, .tag.bookable { font-weight: 700; }
+.tag.bookable {
+  background: var(--surface-selected);
+  color: var(--text-selected);
+  border-inline-start: .25rem solid var(--border-selected);
+  padding: .375rem .625rem;
+}
+.saved-feedback:has(#deshacer:not([hidden])) {
+  border: 2px solid var(--border-selected);
+  scroll-margin-block: 6rem;
+}
+#deshacer { min-height: 2.75rem; scroll-margin-block: 7rem; }
+@media (max-width: 48rem) {
+  #vista-descubrir > header.view-intro { margin-bottom: .5rem; }
+  #vista-descubrir > header.view-intro > * + * { margin-top: .375rem; }
+  .discover-links { gap: .125rem .625rem; }
+  .discover-links .action { font-size: .875rem; padding-inline: .375rem; }
+  .discovery-results { gap: .5rem; }
+  .discovery-results .location-panel { padding: .25rem .75rem; }
+  .location-panel summary { min-height: 2.75rem; }
+}
+
+#plan-intereses {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  align-items: stretch;
+}
+#plan-intereses label { width: 100%; }
+#mapa-estado:empty, .change-picker [role="status"]:empty { display: none; }
+.change-picker {
+  border-block: 1px solid var(--border-selected);
+  padding-block: 1rem;
+}
+.change-picker select { width: 100%; min-width: 0; max-width: 100%; }
+#recomendaciones-lista .illustration img { width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+.category-cover { position: relative; }
+.category-cover span {
+  position: absolute;
+  bottom: .5rem;
+  left: .5rem;
+  padding: .125rem .5rem;
+  border-radius: .375rem;
+  color: var(--text-primary);
+  background: var(--surface-default);
+  font-size: .8125rem;
+}
+
+#recomendaciones-lista .context-card { display: grid; align-content: start; gap: .5rem; }
+#recomendaciones-lista .context-card :is(p, h3) { margin: 0; }
+#recomendaciones-lista .context-card :is(.action, .tag) { justify-self: start; }

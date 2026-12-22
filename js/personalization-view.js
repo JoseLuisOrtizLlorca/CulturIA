@@ -1,4 +1,5 @@
-import { element, calendarLabel, activityImage, advancedSummary } from "./components.js";
+import { eligibleEvent } from "./reservation.js";
+import { element, calendarLabel, activityImage, eventCover, priceLabel, appendConditions, advancedSummary } from "./components.js";
 import { detailFragment, routeFragment } from "./router.js";
 import { madridNow } from "./real-dates.js";
 import { civilInstant, normalizeOccurrences, sourceReference } from "./planner-occurrences.js";
@@ -51,29 +52,6 @@ function reasonLabel(rule, item, catalog) {
     ? "estimados, dentro de tu tiempo habitual. Confirma la duración." : "confirmados, dentro de tu tiempo habitual.");
 }
 
-function recommendationNotes(item, price) {
-  const { priceKind, priceUnit, amountMinor, currency, required, extras } = item.price;
-  const notes = [];
-  if (priceKind === "free" && amountMinor === 0 && currency === "EUR") notes.push("Entrada gratuita.");
-  if (price.known > 0) notes.push((price.pending ? "Subtotal obligatorio acreditado: " : "Coste obligatorio acreditado: ")
-    + money(price.known) + " por persona.");
-  if (price.pending) notes.push("Importe obligatorio sin confirmar.");
-  if ((priceKind === "fixed" || priceKind === "donation" && required === true) && priceUnit === "group"
-    || extras.some(extra => extra.required === true && extra.priceUnit === "group")) {
-    notes.push("Precio grupal sin equivalencia acreditada por persona.");
-  }
-  if (priceKind === "donation" && required !== true) {
-    notes.push(required === false ? "Donativo opcional." : "Donativo de obligatoriedad sin confirmar.");
-  }
-  for (const extra of extras) {
-    const label = extra.label ?? "Coste adicional";
-    notes.push(label + (extra.required === false ? " · gasto opcional." : extra.required === true
-      ? " · gasto obligatorio." : " · obligatoriedad sin confirmar."));
-  }
-  if (item.attendance?.conditions) notes.push("Condiciones publicadas: " + item.attendance.conditions);
-  return notes;
-}
-
 function cards(rows, catalog, kind) {
   return rows.map(({ item, matches, uncertainty, price, estimatedOutside, classification }) => {
     const card = element("article", "card context-card");
@@ -85,6 +63,23 @@ function cards(rows, catalog, kind) {
     const schedule = item.localStart
       ? item.localStart + (item.localEnd ? "–" + item.localEnd + (item.durationQuality === "estimated" ? " (estimado)" : "") : "")
       : item.opening ? "Apertura " + item.opening + "–" + item.closing + " · hora de asistencia sin fijar" : "Hora por confirmar";
+    if (kind === "recomendacion") {
+      const event = catalog.eventsById.get(item.eventId);
+      const reason = { categoria: "Según tus intereses", zona: "En tu zona preferida",
+        "coste-obligatorio": "Dentro de tu presupuesto", duracion: "Según tu tiempo disponible" };
+      link.className = "action action-primary";
+      card.append(eventCover(event), element("p", "planner-reason", reason[matches[0]?.dimension] || "Según tus preferencias"),
+        title, element("p", "event-when", calendarLabel(item.localDate) + " · " + schedule),
+        element("p", "", [catalog.categoriesById.get(item.category), event.location.venue, catalog.zonesById.get(item.area)].filter(Boolean).join(" · ")),
+        element("strong", "event-price", priceLabel(event.price, catalog.kind === "real")));
+      if (eligibleEvent(event)) card.append(element("span", "tag bookable", "Reserva simulada"));
+      appendConditions(card, event, catalog.kind === "real");
+      if (price.extras.length) card.append(element("p", "", price.extras.join(" · ")));
+      if (estimatedOutside || uncertainty.length) card.append(element("p", "", [...new Set(uncertainty.map(value => labels[value])) ,
+        estimatedOutside ? "Duración estimada superior al límite." : ""].filter(Boolean).join(" · ")));
+      card.append(link);
+      return card;
+    }
     if (kind === "contexto") {
       const image = activityImage(catalog, item);
       if (image) card.append(image);
@@ -102,23 +97,11 @@ function cards(rows, catalog, kind) {
     }
     if (matches.length) {
       card.append(element("p", "", reasonLabel(matches[0], item, catalog)));
-      const details = element("details");
-      details.dataset.key = key;
-      const summary = element("summary", "", "Por qué");
-      summary.id = key + "-razones";
-      const list = element("ul");
-      for (const match of matches) list.append(element("li", "", reasonLabel(match, item, catalog)));
-      if (kind === "recomendacion") {
-        for (const note of recommendationNotes(item, price)) list.append(element("li", "", note));
-      }
-      details.append(summary, list);
-      card.append(details);
     }
     const warnings = uncertainty.map(value => labels[value]);
     if (estimatedOutside) warnings.push("La duración estimada no encaja en el límite.");
     if (item.endInstant === null && !uncertainty.includes("duracion-fin")) warnings.push("Fin sin confirmar.");
-    if (kind === "recomendacion" && item.attendance?.reservationRequired === true) warnings.push("Reserva previa necesaria.");
-    warnings.push(kind === "recomendacion" ? "Disponibilidad de plazas sin confirmar." : "Disponibilidad sin confirmar.");
+    warnings.push("Disponibilidad sin confirmar.");
     card.append(element("p", "", warnings.join(" · ")), link);
     return card;
   });
@@ -354,7 +337,7 @@ export function createPersonalization({ catalogState, retry, focus }) {
       !planner && ["order", "Orden flexible por todas las preferencias (no filtra)", current.order ? "Activo" : "Inactivo", "Activar"],
       prefs.categories.length && ["categories", planner ? "Categorías preferidas" : "Categorías obligatorias",
         vocab(current.categories, data.categoriesById), vocab(prefs.categories, data.categoriesById)],
-      prefs.zones.length && ["zone", "Zona obligatoria", data.zonesById.get(current.zone), data.zonesById.get(prefs.zones[0])],
+      prefs.zones.length && ["zone", "Zona", data.zonesById.get(current.zone), data.zonesById.get(prefs.zones[0])],
       budget && ["budget", "Presupuesto total obligatorio", current.budget === null ? null : money(current.budget),
         money(prefs.budget) + " × " + group + " = " + money(total)],
       !planner && prefs.duration !== null && ["duration", "Duración máxima obligatoria", current.duration, prefs.duration],

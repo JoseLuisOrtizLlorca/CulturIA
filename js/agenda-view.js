@@ -392,8 +392,8 @@ export function createAgenda(focus) {
     for (const [id, target] of [["agenda-guardados", "mi-espacio"], ["agenda-preferencias", "preferencias"]]) {
       byId(id).href = "#" + routeFragment(target, key === "trial" ? route.mode : key);
     }
-    byId("agenda-contexto").textContent = key === "trial" ? "Ensayo ficticio · Reloj fijo: 01/02/2027 a las 10:00 (Madrid). Los cambios quedan en memoria."
-      : key === "demo" ? "Actividades ficticias · 10/12/2026 (Madrid)"
+    byId("agenda-contexto").textContent = key === "trial" ? "Ensayo ficticio · Reloj fijo: 01/02/2027 a las 10:00. Los cambios quedan en memoria."
+      : key === "demo" ? "Actividades ficticias · 10/12/2026"
         : "Estos datos quedan en este navegador y origen.";
     const tools = [];
     if (key === "trial" && catalog) tools.push(trialSelector(catalog));

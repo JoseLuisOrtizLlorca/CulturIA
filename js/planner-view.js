@@ -103,6 +103,8 @@ export function createPlanner({ loadCatalog, focus, reviewAgenda, preferences })
       scenario: data ? data.title + ". " + data.label : "Escenario ficticio del planificador.",
     };
     byId("plan-origen-ayuda").textContent = notes[session.mode];
+    byId("plan-preferencias").hidden = session.mode === "scenario";
+    byId("plan-preferencias").href = session.mode === "real" ? "#preferencias/real" : "#preferencias";
     zoneSelect.replaceChildren(new Option("Toda Sevilla", ""), ...Array.from(data?.zonesById ?? [], ([id, label]) => new Option(label, id)));
     interests.replaceChildren(...Array.from(data?.categoriesById ?? [], ([id, label]) => {
       const name = element("label", "action action-secondary planner-interest");
@@ -170,7 +172,7 @@ export function createPlanner({ loadCatalog, focus, reviewAgenda, preferences })
       first ??= control;
     }
     messageBox.hidden = false;
-    say(Object.values(errors).join(" "));
+    say(first ? "" : Object.values(errors).join(" "));
     if (first) focus(first);
   }
 
@@ -285,40 +287,52 @@ export function createPlanner({ loadCatalog, focus, reviewAgenda, preferences })
     return block;
   }
 
+  // Un borrador puede estar incompleto mientras se edita.
+  const conflictsFor = plan => plan.issues.filter(issue => issue.level === "hard" && issue.rule !== "count");
+
   function picker(index, row, plan) {
-    const wrapper = element("div", "field");
+    const wrapper = element("div", "field change-picker");
     const select = element("select");
     select.id = "plan-alternativa-" + index;
-    const label = element("label", "", row === plan.items.length ? "Actividad para completar el borrador" : "Actividad o pase de sustitución");
+    const label = element("label", "", row === plan.items.length ? "Completar el borrador" : "Sustituir " + plan.items[row].title);
     label.htmlFor = select.id;
     const ids = new Set(plan.items.filter((_, n) => n !== row).map(item => item.eventId));
+    const reasons = new Set();
+    const reference = referenceNow();
     select.append(new Option("Elige actividad o pase", ""), ...session.occurrences
       .filter(item => availableAlternative(item, plan.criteria) && !ids.has(item.eventId) && item.occurrenceId !== plan.items[row]?.occurrenceId)
+      .filter(item => {
+        const items = [...plan.items];
+        items.splice(row, 1, item);
+        const conflicts = conflictsFor(revalidatePlan(items, plan.criteria, reference));
+        for (const { rule } of conflicts) reasons.add(ruleLabels[rule] || "No cumple los criterios");
+        return !conflicts.length;
+      })
       .map(item => new Option(item.title + " · " + timeLabel(item), item.occurrenceId)));
-    const preview = element("div", "alternative-review");
+    const preview = element("p");
     preview.setAttribute("role", "status");
     select.onchange = () => {
       preview.replaceChildren();
+      apply.disabled = !select.value;
       const candidate = session.occurrences.find(item => item.occurrenceId === select.value);
       if (!candidate) return;
       const items = [...plan.items];
       items.splice(row, 1, candidate);
       const next = revalidatePlan(items, plan.criteria, referenceNow());
-      const image = activityImage(session.data, candidate);
-      if (image) preview.append(image);
-      preview.append(element("strong", "", candidate.title + " · " + timeLabel(candidate)),
-        element("p", "", [candidate.venue, session.data.zonesById.get(candidate.area)].filter(Boolean).join(" · ")),
-        element("p", "", classes[next.classification]), priceSummary(next));
-      if (next.issues.length) preview.append(element("p", "", planReasons(next, session.data.categoriesById).slice(-next.issues.length).join(" ")));
+      const warnings = next.issues.filter(issue => issue.rule !== "count");
+      preview.textContent = [...new Set(warnings.map(issue => ruleLabels[issue.rule]).filter(Boolean))].join(". ");
     };
-    const apply = button("plan-aplicar-" + index, "Elegir alternativa", "replace", index, row);
-    apply.disabled = select.options.length === 1;
-    wrapper.append(element("h4", "", "Buscar alternativas"), label, select, preview);
-    if (apply.disabled) wrapper.append(element("p", "", "No quedan alternativas vigentes para esta franja."),
-      button("plan-cambiar-criterios-" + index, "Editar criterios", "criteria", index));
+    const apply = button("plan-aplicar-" + index, "Confirmar cambio", "replace", index, row);
+    apply.disabled = true;
+    wrapper.append(label, select, preview);
+    if (select.options.length === 1) {
+      preview.textContent = "Sin alternativas. " + (reasons.size ? [...reasons].join(". ") + "." : "No hay otros pases disponibles en este horario.");
+      preview.id = "plan-aviso-" + index;
+      select.setAttribute("aria-describedby", preview.id);
+    }
     wrapper.append(actions(
       apply,
-      button("plan-cerrar-" + index, "Cerrar alternativas", "close-picker", index, row),
+      button("plan-cerrar-" + index, "Cancelar", "close-picker", index, row),
     ));
     return wrapper;
   }
@@ -340,6 +354,11 @@ export function createPlanner({ loadCatalog, focus, reviewAgenda, preferences })
     const list = element("ol", "timeline");
     plan.items.forEach((item, row) => {
       const activity = rowFor(item, index, row, editing);
+      if (expanded && !editing) {
+        const replace = button(`plan-sustituir-${index}-${row}`, "Sustituir actividad", "pick", index, row);
+        replace.setAttribute("aria-label", "Sustituir actividad · " + item.title);
+        activity.append(actions(replace));
+      }
       const previous = plan.items[row - 1];
       if (previous?.endInstant != null && item.startInstant != null) {
         const minutes = (item.startInstant - previous.endInstant) / 60000;
@@ -355,8 +374,8 @@ export function createPlanner({ loadCatalog, focus, reviewAgenda, preferences })
     node.append(list, priceSummary(plan));
     if (plan.issues.length) node.append(element("p", "", planReasons(plan, session.data.categoriesById).slice(-plan.issues.length).join(" ")));
     if (!expanded) {
-      const view = button("plan-ver-" + index, "Ver plan", "open", index);
-      view.setAttribute("aria-label", "Ver plan " + (index + 1) + " · " + plan.items.map(item => item.title).join(", "));
+      const view = button("plan-ver-" + index, "Ver plan y cambiar actividades", "open", index);
+      view.setAttribute("aria-label", "Ver plan y cambiar actividades · Plan " + (index + 1) + " · " + plan.items.map(item => item.title).join(", "));
       node.append(actions(view));
       return node;
     }
@@ -373,12 +392,11 @@ export function createPlanner({ loadCatalog, focus, reviewAgenda, preferences })
       summary.append(element("p", "", first.localStart + (last.localEnd && madridNow(new Date(last.endInstant)).date === plan.criteria.date
         ? "–" + last.localEnd + (last.durationQuality === "estimated" ? " (fin estimado)" : "") : " · Fin sin confirmar")));
     }
-    const group = plan.criteria.groupSize;
-    summary.append(element("p", "", group + (group === 1 ? " asistente" : " asistentes") +
-      (plan.criteria.budgetMinor === null ? " · Sin presupuesto máximo" : " · Presupuesto: " + money(plan.criteria.budgetMinor))));
-    if (plan.criteria.marginMinutes !== null) summary.append(element("p", "", "Margen mínimo: " + plan.criteria.marginMinutes + " min"));
     node.append(summary, why);
-    if (editing && session.picking?.index === index) node.append(picker(index, session.picking.row, plan));
+    if (editing && session.picking?.index === index) {
+      node.append(picker(index, session.picking.row, plan));
+      return node;
+    }
     const discard = button("plan-descartar-" + index, "Descartar", "dismiss", index);
     if (editing) node.append(actions(
       ...(plan.items.length < plan.criteria.count ? [button("plan-completar-" + index, "Elegir actividad", "pick", index, plan.items.length)] : []),
@@ -461,38 +479,52 @@ export function createPlanner({ loadCatalog, focus, reviewAgenda, preferences })
     const expiredMessage = conflicts === 1 ? "Una propuesta de la última generación ha perdido vigencia."
       : conflicts ? `${conflicts} propuestas de la última generación han perdido vigencia.` : "";
     const periodMessage = progress === "elapsed" ? "La franja solicitada ya ha transcurrido. Revisa los horarios para buscar de nuevo."
-      : progress === "partial" ? "Parte de la franja solicitada ya ha transcurrido. Solo se evalúa el tiempo futuro, con la hora actual de Madrid como límite." : "";
+      : progress === "partial" ? "Solo se tiene en cuenta el tiempo que queda de la franja elegida." : "";
     const suggestionsMessage = removedSuggestions ? "Se han dejado de mostrar sugerencias individuales que han perdido vigencia." : "";
     session.validityMessage = [periodMessage, expiredMessage, suggestionsMessage].filter(Boolean).join(" ");
     const area = criteria.requiredZone ? session.data.zonesById.get(criteria.requiredZone) : "Toda Sevilla";
     const day = dayText(criteria.date);
     const count = criteria.count === 1 ? "1 actividad" : `${criteria.count} actividades`;
     const group = criteria.groupSize === 1 ? "1 asistente" : `${criteria.groupSize} asistentes`;
-    output.append(element("p", "", `${sourceNames[session.mode]} · ${day} · ${criteria.start}–${criteria.end} · ${area} · ${count} · ${group} · ${criteria.budgetMinor === null ? "Sin máximo de entradas" : "Hasta " + money(criteria.budgetMinor)} · ${criteria.marginMinutes === null ? "Sin margen elegido" : "Margen " + criteria.marginMinutes + " min"}`));
+    const brief = [sourceNames[session.mode], day, criteria.start + "–" + criteria.end, area, count, group];
+    if (criteria.budgetMinor !== null) brief.push("Hasta " + money(criteria.budgetMinor));
+    if (criteria.marginMinutes !== null) brief.push("Margen " + criteria.marginMinutes + " min");
+    output.append(element("p", "", brief.join(" · ")));
     output.append(actions(button("plan-editar-criterios", "Editar criterios", "criteria", -1)));
     if (session.validityMessage) output.append(element("p", "notice", session.validityMessage));
     if (result.partial) {
-      const causes = [result.limits.candidates && "60 candidatos", result.limits.branches && "10 000 ramas"].filter(Boolean);
-      output.append(element("p", "notice", "Búsqueda parcial. Límite alcanzado: " + causes.join(" y ") + ". Puedes acotar el día, la franja o la zona."));
+      output.append(element("p", "notice", "Búsqueda parcial. Hay demasiadas combinaciones para revisarlas todas. Acota el horario o la zona."));
     }
     if (result.limits.visible) output.append(element("p", "", conflicts || progress === "elapsed"
       ? `La última búsqueda encontró ${result.total} propuestas. Se conservan las tarjetas mostradas.`
       : `Mostrando las 8 mejores propuestas${result.partial ? " encontradas" : ""} de ${result.total}.`));
     if (result.total) output.append(element("p", "", "Plazas y trayectos sin confirmar."));
-    else output.append(element("p", "notice", result.partial ? "La parte explorada no produjo propuestas." : "Sin propuestas para los criterios indicados."));
+    else if (!Object.keys(result.rejected).length && !session.validityMessage) {
+      output.append(element("p", "notice", result.eligible === 0 ? "No hay actividades ese día. Elige otra fecha."
+        : "Faltan actividades para completar el plan. Reduce la cantidad o prueba otra fecha."));
+    }
     output.append(...shown.filter(({ index }) => session.openPlan == null || session.openPlan === index)
       .map(({ plan, index }) => card(plan, index)));
     if (result.total && !shown.length) output.append(element("p", "", "Has descartado todas las propuestas mostradas."));
-    if (Object.keys(result.rejected).length) {
+    if (Object.keys(result.rejected).length && progress !== "elapsed") {
       const details = element("details", "card planner-plan");
       details.id = "plan-rechazos";
       if (!result.total) details.open = true;
       const list = element("ul");
-      for (const [rule, total] of Object.entries(result.rejected)) list.append(element("li", "", `${ruleLabels[rule] ?? rule}: ${total}`));
-      const summary = element("summary", "", "Motivos de rechazo");
+      const tips = new Set();
+      for (const rule of Object.keys(result.rejected)) {
+        if (["start", "end", "window"].includes(rule)) tips.add("Hay actividades fuera de esa franja. Amplía el horario o cambia de día.");
+        else if (rule === "margin") tips.add("Falta tiempo entre actividades. Revisa el margen o elige otro horario.");
+        else if (["overlap", "simultaneous"].includes(rule)) tips.add("Algunos horarios coinciden. Prueba con menos actividades o elige otro día.");
+        else if (rule === "budget") tips.add("Hay opciones que superan tu presupuesto. Revisa el importe o el número de entradas.");
+        else if (rule === "zone") tips.add("Hay actividades en otras zonas. Prueba con toda Sevilla.");
+        else tips.add((ruleLabels[rule] || "Hay pases que no cumplen los criterios") + ". Prueba otra fecha u otro horario.");
+      }
+      for (const tip of tips) list.append(element("li", "", tip));
+      const summary = element("summary", "", result.total ? "¿Por qué no aparecen otras opciones?" : "¿Qué puedes cambiar?");
       summary.id = "plan-rechazos-resumen";
-      details.append(summary, element("p", "", "Recuentos de ocurrencias o ramas. Una rama puede incumplir más de una regla."), list);
-      output.append(details);
+      details.append(summary, list);
+      output.append(result.total ? details : list);
     }
     if (criteria.count > 1) output.append(actions(button("plan-sugerencias", "Ver sugerencias individuales", "suggest", -1)));
     if (session.suggestions) {
@@ -502,7 +534,7 @@ export function createPlanner({ loadCatalog, focus, reviewAgenda, preferences })
       subtitle.tabIndex = -1;
       block.append(subtitle);
       if (session.suggestions.partial) block.append(element("p", "", "Búsqueda parcial en las sugerencias individuales."));
-      if (!session.suggestions.total) block.append(element("p", "", "Sin sugerencias individuales en el conjunto explorado."));
+      if (!session.suggestions.total) block.append(element("p", "", "Prueba con otro horario."));
       else if (!suggestions.length) block.append(element("p", "", "No quedan sugerencias vigentes entre las encontradas."));
       const list = element("ol");
       suggestions.forEach(({ plan, index }) => {
@@ -553,7 +585,7 @@ export function createPlanner({ loadCatalog, focus, reviewAgenda, preferences })
       endSearch();
       renderResults();
       const headline = individual ? (step.value.total ? "Sugerencias individuales disponibles." : "Sin sugerencias individuales.")
-        : resultSummary(step.value) + (step.value.partial ? ". Búsqueda parcial." : ".");
+        : !step.value.total ? "No encontramos un plan con esos criterios." : resultSummary(step.value) + (step.value.partial ? ". Búsqueda parcial." : ".");
       say([headline, session.validityMessage].filter(Boolean).join(" "));
       focus(individual ? byId("plan-titulo-sugerencias") : heading);
     } catch {
@@ -622,7 +654,7 @@ export function createPlanner({ loadCatalog, focus, reviewAgenda, preferences })
       destination = "plan-ver-" + index;
     }
     if (planAction === "edit") { session.editing = index; session.picking = null; }
-    if (planAction === "pick") { session.picking = { index, row }; destination = "plan-alternativa-" + index; }
+    if (planAction === "pick") { session.editing = index; session.picking = { index, row }; destination = "plan-alternativa-" + index; }
     if (planAction === "close-picker") { session.picking = null; destination = byId(`plan-sustituir-${index}-${row}`) ? `plan-sustituir-${index}-${row}` : "plan-completar-" + index; }
     if (["replace", "remove", "undo"].includes(planAction)) {
       const items = [...draft.items];
@@ -639,6 +671,11 @@ export function createPlanner({ loadCatalog, focus, reviewAgenda, preferences })
       }
       if (planAction === "remove") items.splice(row, 1);
       const next = revalidatePlan(planAction === "undo" ? draft.undo : items, base.criteria, reference);
+      if (planAction === "replace" && conflictsFor(next).length) {
+        say("Se mantiene tu plan. " + conflictsFor(next).map(issue => ruleLabels[issue.rule]).join(". "));
+        focus(byId("plan-alternativa-" + index));
+        return;
+      }
       session.drafts.set(index, { items: next.items, undo: planAction === "undo" ? null : draft.items });
       session.picking = null;
       say(classes[next.classification] + (next.issues.length ? ". " + planReasons(next, session.data.categoriesById).slice(-next.issues.length).join(" ") : "."));

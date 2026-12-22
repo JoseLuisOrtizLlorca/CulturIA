@@ -11,7 +11,7 @@ const notice = "Esta reserva es una simulación de demostración.";
 const lifetime = "La simulación se conserva durante la vida de esta página en esta pestaña. Al recargar se reinicia.";
 const disclaimer = "No se ha efectuado ningún pago ni emitido una entrada válida. No se ha reservado ninguna plaza real.";
 const unitLabel = minor => minor === 0 ? "Gratis" : money(minor);
-const passText = (date, time) => `${calendarLabel(date, true)} · ${time} (Madrid)`;
+const passText = (date, time) => `${calendarLabel(date, true)} · ${time}`;
 const byId = id => document.getElementById(id);
 
 function button(text, id, action, primary = false) {
@@ -213,7 +213,7 @@ export function createReservationView(focus, { loadCatalog = fetchCatalog, loadF
     count.before(group);
     group.append(less, count, more);
     quantity.lastElementChild.setAttribute("role", "alert");
-    form.append(inputField("Horario", pass, "Hora de Madrid.", errors.pass),
+    form.append(inputField("Horario", pass, "", errors.pass),
       quantity, price, actions(review, discardControl()));
     form.addEventListener("submit", event => {
       event.preventDefault();

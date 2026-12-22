@@ -1,4 +1,4 @@
-// Generación del inventario: 3c5cba86fdb32fe2cfc517c2de9a531ab1b41ad781213da331c6c814f3d97fab
+// Generación del inventario: c3770fd3dd1e78d4cd51dc0224a2a4ea8eb7baa64347d252453433ee122105c2
 import { validateCatalog } from "./js/catalog.js";
 import { generation, essentials } from "./pwa-inventory.js";
 

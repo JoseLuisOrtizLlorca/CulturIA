@@ -129,7 +129,7 @@
         </nav>
           <p class="demo-notice" id="aviso-demo">
             <span class="icon icon-info" aria-hidden="true"></span>
-            <span id="texto-demo">Catálogo de demostración · Fecha de referencia: 10/12/2026 (Europe/Madrid).</span>
+            <span id="texto-demo">Catálogo de demostración · Fecha de referencia: 10/12/2026.</span>
           </p>
           <form id="buscar" class="search-controls" role="search" aria-label="Buscar eventos">
             <div class="field">
@@ -143,7 +143,10 @@
               <span class="icon icon-filter" aria-hidden="true"></span><span id="rotulo-filtros">Filtros</span>
             </a>
           </form>
-        <a id="abrir-contexto" class="action action-secondary" href="#contexto">Buscar según mi disponibilidad</a>
+        <div class="discover-links">
+          <a id="descubrir-preferencias" class="action action-secondary" href="#preferencias">Preferencias culturales</a>
+          <a id="abrir-contexto" class="action action-secondary" href="#contexto">Mi disponibilidad</a>
+        </div>
         <a id="abrir-planificar" class="action action-secondary" href="#planificar">Planificar</a>
       </header>
       <section id="recomendaciones" class="view-intro" aria-labelledby="titulo-recomendaciones" hidden>
@@ -175,12 +178,15 @@
                   <label><input type="radio" name="dateMode" value="today"> Hoy</label>
                   <label><input type="radio" name="dateMode" value="weekend"> Este fin de semana</label>
                   <label><input type="radio" name="dateMode" value="custom"> Elegir fecha</label>
+                  <label><input type="radio" name="dateMode" value="range"> Intervalo de fechas</label>
                 </div>
                 <div class="field exact-date" id="fecha-concreta" hidden>
                   <label for="fecha">Fecha concreta</label>
                   <input id="fecha" name="date" type="date" aria-describedby="ayuda-fecha">
+                  <label for="fecha-fin" hidden>Hasta (incluido)</label>
+                  <input id="fecha-fin" name="dateEnd" type="date" aria-describedby="ayuda-fecha" hidden>
                   <p id="ayuda-fecha">Indica día, mes y año en el formato que muestra el campo.</p>
-                  <p id="error-fecha" class="field-error" hidden>Introduce una fecha válida con día, mes y año.</p>
+                  <p id="error-fecha" role="alert" class="field-error" hidden>Introduce una fecha válida con día, mes y año.</p>
                 </div>
               </fieldset>
               <div class="field filter-zone">
@@ -200,25 +206,13 @@
         </section>
         <section class="discovery-results" aria-labelledby="titulo-resultados">
           <p id="pwa-demo-ready" class="notice" data-ready="false">Demostración disponible sin conexión.</p>
-          <p id="consulta-real" hidden></p>
+          <details id="consulta-real" hidden><summary>Fuente del catálogo</summary><p></p></details>
           <div id="acciones-catalogo-real" class="state-actions" hidden>
             <button type="button" class="action action-secondary" id="actualizar-catalogo-real">Actualizar catálogo real</button>
           </div>
           <ul id="chips" class="chips" aria-label="Filtros aplicados" hidden></ul>
           <details class="location-panel card">
-            <summary id="ubicacion-titulo">Ubicación y distancias</summary>
-            <p id="ubicacion-ayuda">Si quieres, tu navegador puede facilitar tu ubicación para estimar distancias a los recintos. CulturIA la usa en esta página mientras la función está activa. Puedes elegir una zona sin compartirla.</p>
-            <div class="location-actions">
-              <button id="ubicacion-usar" class="action action-secondary" type="button" aria-describedby="ubicacion-ayuda">Usar mi ubicación</button>
-              <button id="ubicacion-dejar" class="action action-secondary" type="button" hidden>Dejar de usar mi ubicación</button>
-            </div>
-            <p id="ubicacion-estado" hidden></p>
-            <div id="ubicacion-criterio" hidden>
-              <p>En línea recta. No indica un itinerario ni el tiempo de desplazamiento.</p>
-            </div>
-          </details>
-          <div class="results-heading">
-            <h2 id="titulo-resultados" tabindex="-1">Eventos</h2>
+            <summary id="ubicacion-titulo">Orden, ubicación y distancias</summary>
             <label class="field">Ordenar
               <select id="orden" aria-describedby="ayuda-orden">
                 <option value="date">Fecha</option>
@@ -231,6 +225,18 @@
             <details class="order-help"><summary>¿Cómo se ordenan?</summary>
               <p id="ayuda-orden">Los precios sin confirmar o no comparables quedan al final al ordenar por precio. Más cercanos requiere ubicación voluntaria y distancias válidas. Las recomendaciones necesitan preferencias activas y coincidencias.</p>
             </details>
+            <p id="ubicacion-ayuda">Si quieres, tu navegador puede facilitar tu ubicación para estimar distancias a los recintos. CulturIA la usa en esta página mientras la función está activa. Puedes elegir una zona sin compartirla.</p>
+            <div class="location-actions">
+              <button id="ubicacion-usar" class="action action-secondary" type="button" aria-describedby="ubicacion-ayuda">Usar mi ubicación</button>
+              <button id="ubicacion-dejar" class="action action-secondary" type="button" hidden>Dejar de usar mi ubicación</button>
+            </div>
+            <p id="ubicacion-estado" hidden></p>
+            <div id="ubicacion-criterio" hidden>
+              <p>En línea recta. No indica un itinerario ni el tiempo de desplazamiento.</p>
+            </div>
+          </details>
+          <div class="results-heading">
+            <h2 id="titulo-resultados" tabindex="-1">Eventos</h2>
           </div>
           <nav class="catalog-selector view-selector" aria-label="Vista de resultados">
             <a class="action action-secondary" id="vista-lista" href="#descubrir" aria-current="true">Lista</a>
@@ -238,14 +244,12 @@
           </nav>
           <p id="ayuda-mapa" class="map-note">Puedes ver la lista sin cargar cartografía.</p>
           <section id="vista-mapa" class="map-view card" aria-labelledby="titulo-mapa" hidden>
-            <h2 id="titulo-mapa" tabindex="-1">Mapa de eventos</h2>
-            <p id="mapa-resumen"></p>
+            <h2 class="visually-hidden" id="titulo-mapa" tabindex="-1">Mapa de eventos</h2>
             <div id="aviso-ign" hidden>
               <p id="privacidad-ign">Al cargar el mapa, el IGN recibe tu dirección IP y las cuadrículas visibles. No enviamos tu posición personal. La autorización dura hasta que recargues o cierres esta página.</p>
-              <button type="button" class="action action-primary" id="cargar-ign" aria-describedby="privacidad-ign">Cargar mapa del IGN</button>
+              <button type="button" class="action action-primary" id="cargar-ign" aria-describedby="privacidad-ign">Ver ubicaciones en el mapa</button>
             </div>
             <p id="mapa-aviso-retorno" role="status" hidden>El elemento de origen ya no está disponible. Puedes elegir otro recinto o evento.</p>
-            <a id="mapa-saltar-lista" class="action action-secondary" href="#titulo-lista">Ir al listado equivalente</a>
             <p id="mapa-estado" role="status" aria-atomic="true"></p>
             <button type="button" class="action action-secondary" id="mapa-reintentar" hidden>Reintentar mapa</button>
             <div class="map-toolbar" id="mapa-controles" role="group" aria-label="Navegar por el mapa" hidden>
@@ -266,7 +270,7 @@
               <button type="button" class="action action-secondary" id="mapa-cerrar-seleccion">Cerrar selección</button>
             </section>
           </section>
-          <h2 id="titulo-lista" tabindex="-1" hidden>Listado equivalente</h2>
+          <h2 id="titulo-lista" tabindex="-1" hidden>Eventos de la lista</h2>
           <div id="estado-resultados" class="card result-state">
             <p id="resultado-mensaje"><strong>Cargando eventos…</strong></p>
             <p id="resultado-ayuda">Se conservan los criterios de búsqueda.</p>
@@ -280,7 +284,6 @@
           </div>
           <div id="mensaje-descubrir"></div>
           <div id="eventos" class="event-grid" aria-busy="true"></div>
-          <a id="descubrir-preferencias" class="action action-secondary" href="#preferencias">Preferencias culturales</a>
         </section>
       </div>
     </div>
@@ -300,6 +303,7 @@
               <option value="scenario">Escenario ficticio</option>
             </select>
             <p id="plan-origen-ayuda"></p>
+            <a class="action action-secondary" id="plan-preferencias" href="#preferencias">Preferencias culturales</a>
           </div>
           <div id="plan-cambio-origen" class="notice" hidden>
             <p>Al cambiar de origen se descartan las propuestas y el borrador actuales.</p>
@@ -319,12 +323,11 @@
               <div class="field"><label for="plan-asistentes">Asistentes</label><input id="plan-asistentes" name="groupSize" type="number" min="1" max="12" required value="1"></div>
               <div class="field"><label for="plan-cantidad">Número de actividades</label><input id="plan-cantidad" name="count" type="number" min="1" max="4" required value="2"></div>
               <div class="field"><label for="plan-margen">Margen entre actividades (min)</label><input id="plan-margen" name="marginMinutes" type="number" min="0" max="180" aria-describedby="plan-margen-ayuda"><p id="plan-margen-ayuda">Opcional. Es un margen elegido, no un tiempo de trayecto.</p></div>
-              <div class="field"><label for="plan-zona">Zona obligatoria</label><select id="plan-zona" name="requiredZone"><option value="">Cualquier zona</option></select></div>
+              <div class="field"><label for="plan-zona">Zona</label><select id="plan-zona" name="requiredZone"><option value="">Cualquier zona</option></select></div>
             </div>
           </fieldset>
-          <fieldset id="plan-preferencias">
+          <fieldset id="plan-categorias">
             <legend>Intereses culturales</legend>
-            <p>Prioriza tus intereses, sin excluir otras categorías.</p>
             <div id="plan-intereses" class="planner-interests"></div>
           </fieldset>
           <div id="plan-errores" class="notice" hidden></div>
@@ -366,7 +369,6 @@
           <a id="recuperar-detalle" class="action action-secondary" href="#descubrir" data-back hidden>Ir a Descubrir</a>
         </div>
       </div>
-      <p id="detalle-consulta-real" hidden></p>
       <div id="detalle-contenido"></div>
       <p id="detalle-distancia" class="card" hidden></p>
       <div class="detail-tools">
@@ -561,7 +563,7 @@
     </dialog>
     <div id="mensaje-guardados" class="notice saved-feedback" hidden>
       <p id="texto-guardados"></p>
-      <button id="deshacer" class="action action-secondary" type="button" hidden>Deshacer</button>
+      <button id="deshacer" class="action action-primary" type="button" hidden>Deshacer</button>
     </div>
   </main>
 </body>

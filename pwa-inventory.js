@@ -1,5 +1,5 @@
 // Generado por tests/build-pwa-inventory.mjs. No editar a mano.
-export const generation = "3c5cba86fdb32fe2cfc517c2de9a531ab1b41ad781213da331c6c814f3d97fab";
+export const generation = "c3770fd3dd1e78d4cd51dc0224a2a4ea8eb7baa64347d252453433ee122105c2";
 export const essentials = [
   {
     "path": "assets/124-163-figma.png",
@@ -234,8 +234,8 @@ export const essentials = [
     "types": [
       "text/css"
     ],
-    "bytes": 1583,
-    "sha256": "23a88155ac37f33dcde9541fa1662be32eb9e1f7abc4b6de10d8543ba6b12139"
+    "bytes": 1541,
+    "sha256": "e6a67ac5f954e2a6cd6387bb40b7067723a7f8e19b716155c5f7f6f29bba6d3e"
   },
   {
     "path": "css/base.css",
@@ -274,8 +274,8 @@ export const essentials = [
     "types": [
       "text/css"
     ],
-    "bytes": 37255,
-    "sha256": "45291af51856989da8f7770ef8baf1d0f95c5e79e5d88af9fa856c4fe4b3c24f"
+    "bytes": 39382,
+    "sha256": "df16430778668ac8fe96ef0e69ce754934385d257286c42b65fb2e9681431250"
   },
   {
     "path": "data/events-demo-v1.1.json",
@@ -290,8 +290,8 @@ export const essentials = [
     "types": [
       "text/html"
     ],
-    "bytes": 38752,
-    "sha256": "20eb57fbfb607b77ae642a74b46daefa8ff38753d880c343a5f5e079ec0ed75a"
+    "bytes": 38990,
+    "sha256": "d032a4d01ac038fb5d0fd5f3c965280619f22aabc8073d965a0f300fa9e9bc71"
   },
   {
     "path": "js/agenda-data.js",
@@ -344,8 +344,8 @@ export const essentials = [
       "text/javascript",
       "application/javascript"
     ],
-    "bytes": 44412,
-    "sha256": "5a84a8ceff2bc9c93f6d06dc74846ddd43761b321272e7f476fcb868bda5d098"
+    "bytes": 44394,
+    "sha256": "2cbfb51f16969dd3c3db552817242deb0f81985467d27d65d0c2207969eb844a"
   },
   {
     "path": "js/app.js",
@@ -353,8 +353,8 @@ export const essentials = [
       "text/javascript",
       "application/javascript"
     ],
-    "bytes": 35483,
-    "sha256": "73958896951808548ee85211d0e1071188c0dda9b74b0507a26aaada3774d9b2"
+    "bytes": 36422,
+    "sha256": "7099953076396823f54f21cc8fbac5e9513edf7d8492b4d80be5bade80ecc299"
   },
   {
     "path": "js/appearance.js",
@@ -389,8 +389,8 @@ export const essentials = [
       "text/javascript",
       "application/javascript"
     ],
-    "bytes": 16151,
-    "sha256": "16c44a7f920e2922ef68a020f34d2d52e228e85cebdfbdda84c5dca47c633510"
+    "bytes": 16978,
+    "sha256": "ace48559d7981e167ad40d52cd7573e4f09a891932f9bf06041d8cbc20754b52"
   },
   {
     "path": "js/context-search.js",
@@ -398,8 +398,8 @@ export const essentials = [
       "text/javascript",
       "application/javascript"
     ],
-    "bytes": 8808,
-    "sha256": "45d0d4a2477745a169790778f9bdd71fa89b6e6d83db1fd584702f7831a1613f"
+    "bytes": 8813,
+    "sha256": "052ea5f216a38019a6afce9a4f2544e87034cafa43d34d1dc58796ed8281c5e3"
   },
   {
     "path": "js/distances.js",
@@ -416,8 +416,8 @@ export const essentials = [
       "text/javascript",
       "application/javascript"
     ],
-    "bytes": 2890,
-    "sha256": "83bfeb387420ea282d5556cb587af6d35159d38880b671c378b4d3c77b455794"
+    "bytes": 3445,
+    "sha256": "f47bcc1a392cb91119a7ab05451e4d651b6d8462ad86bad872a07a51b3b062be"
   },
   {
     "path": "js/format.js",
@@ -452,8 +452,8 @@ export const essentials = [
       "text/javascript",
       "application/javascript"
     ],
-    "bytes": 14258,
-    "sha256": "b427828c62a29e88d57f51570ba5b70353033c8e21e23dda61a250c3c61889c8"
+    "bytes": 13769,
+    "sha256": "8babf125ff396e9f3b5a6126ffed5ec6d2a5a74dd59912d277ae15e8c8fc20a3"
   },
   {
     "path": "js/personalization-view.js",
@@ -461,8 +461,8 @@ export const essentials = [
       "text/javascript",
       "application/javascript"
     ],
-    "bytes": 33737,
-    "sha256": "891ecf5554bab67c77f80b60bbb9bb923441be2b8f99bbd01c7bcc2e7bca663d"
+    "bytes": 33133,
+    "sha256": "3e208411bb52a72e22b40377104a250a82fd53c7f05f469c72a9747a5872f25c"
   },
   {
     "path": "js/planner-copy.js",
@@ -470,8 +470,8 @@ export const essentials = [
       "text/javascript",
       "application/javascript"
     ],
-    "bytes": 4568,
-    "sha256": "bdebf27ea98910b389e168eec0909a078320085620d1c00a7ff271c2c1ecb986"
+    "bytes": 4548,
+    "sha256": "17dc0374cf3dee55572d77acc8bd039dec9efbc9481262776b2244a23ba5fa80"
   },
   {
     "path": "js/planner-engine.js",
@@ -479,8 +479,8 @@ export const essentials = [
       "text/javascript",
       "application/javascript"
     ],
-    "bytes": 14351,
-    "sha256": "e6de457034f39e4ba8863fd8e1f8f8834383d276b7446660523d2c2afcd1b05a"
+    "bytes": 14386,
+    "sha256": "e4a72a27fc82fe73f18b4a06d8c2fa12c851495f02152d34b47a5a8c431d93c2"
   },
   {
     "path": "js/planner-occurrences.js",
@@ -497,8 +497,8 @@ export const essentials = [
       "text/javascript",
       "application/javascript"
     ],
-    "bytes": 38579,
-    "sha256": "5006292a473f66f6159a738a52f27bbe61adfb71c7982d4e4c082d1df1039d9f"
+    "bytes": 40036,
+    "sha256": "36aad54542d2298fce06e48cfbf518f362f0f55757ee7f6d3f22f8b3931960ef"
   },
   {
     "path": "js/preferences.js",
@@ -542,8 +542,8 @@ export const essentials = [
       "text/javascript",
       "application/javascript"
     ],
-    "bytes": 18569,
-    "sha256": "874953dd797721a3484f5dd80e269abba482832c733df69245e4470a3db8ca82"
+    "bytes": 18545,
+    "sha256": "787c774333cb87d5933c7c97c37459668ef799c565b31be533d6849f1a78ebc1"
   },
   {
     "path": "js/reservation.js",
@@ -560,8 +560,8 @@ export const essentials = [
       "text/javascript",
       "application/javascript"
     ],
-    "bytes": 8352,
-    "sha256": "9d67c0872a01059887bdca2b6f23a6c7ad7192f5c98bc58aa5ebf496ef98f360"
+    "bytes": 8419,
+    "sha256": "e58fd80fa13618e247dc688d71250876a73629f518d9567191adaabcc171d82a"
   },
   {
     "path": "js/saved-events.js",
@@ -578,8 +578,8 @@ export const essentials = [
       "text/javascript",
       "application/javascript"
     ],
-    "bytes": 10094,
-    "sha256": "4ca55c29b08e7f58b2d267183de05dc5f0615697ae703d581e4e3afeccff9912"
+    "bytes": 10003,
+    "sha256": "45aef270fa19078c9370bca64811bcb26adee0c967ab5948025445aebd22af39"
   },
   {
     "path": "js/state.js",

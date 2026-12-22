@@ -1,3 +1,4 @@
+import { eligibleEvent } from "./reservation.js";
 import { money } from "./format.js";
 import { detailFragment } from "./router.js";
 import { eventMode, modeLabels } from "./catalog-modes.js";
@@ -29,7 +30,7 @@ function time(value, label = value) {
   return node;
 }
 
-function priceLabel(price, real) {
+export function priceLabel(price, real) {
   if (price.type === "free") return price.concept ? `${price.concept} · Gratis` : "Gratuito";
   if (price.type === "unknown") return real ? "Precio no confirmado" : "Precio desconocido";
   if (price.type === "donation") return `Donativo de ${money(price.amountMinor, true)} ${price.concept}`;
@@ -50,6 +51,7 @@ function locationLabel(event, catalog) {
 export function tagsFor(event, catalog) {
   return [
     element("span", "tag category", catalog.categoriesById.get(event.categoryId)),
+    ...(catalog.kind === "demo" && eligibleEvent(event) ? [element("span", "tag bookable", "Reserva simulada")] : []),
     element("span", "tag " + catalog.kind, catalog.kind === "real" ? "Evento real" : "Demostración"),
   ];
 }
@@ -100,23 +102,39 @@ function categoryCover(id) {
   const path = document.createElementNS(svg.namespaceURI, "path");
   path.setAttribute("d", culturalMotifs[id] ?? culturalMotifs["otras-actividades"]);
   svg.append(path);
-  cover.append(svg);
+  cover.append(svg, element("span", "", "Ilustración de categoría"));
   return cover;
 }
 
-export function eventCard(event, catalog, scope = "descubrir", now = new Date()) {
+export function eventCover(event) {
+  if (!event.image) return categoryCover(event.categoryId);
+  const figure = illustration(event.image);
+  figure.querySelector("img").addEventListener("error", () => figure.replaceWith(categoryCover(event.categoryId)), { once: true });
+  return figure;
+}
+
+export function appendConditions(card, event, real) {
+  if (real && (event.attendance.reservationRequired !== null || event.attendance.conditions)) {
+    const note = conditionsLabel(event.attendance);
+    const short = note.startsWith("El Archivo publica") ? "Horario especial de Navidad. Confirma el cierre."
+      : note.startsWith("La entrada es gratuita.") ? "Compras y servicios con posible coste."
+      : note.startsWith("Reserva previa.") ? "Reserva previa. Consulta la ficha." : note;
+    card.append(element("p", "", short));
+  } else if (event.attendance.reservationRequired && !eligibleEvent(event)) {
+    card.append(element("p", "", "Reserva previa"));
+  }
+}
+
+export function eventCard(event, catalog, scope = "descubrir", now = new Date(), dates = []) {
   const card = element("article", "card event-card");
   card.dataset.eventId = event.id;
-  if (event.image) card.append(illustration(event.image));
+  card.append(eventCover(event));
 
   const tags = element("div", "tags");
   tags.append(...tagsFor(event, catalog));
-  if (!event.image && ["descubrir", "mi-espacio"].includes(scope)) {
-    card.append(categoryCover(event.categoryId));
-  }
-  const when = element("p");
+  const when = element("p", "event-when");
   const real = catalog.kind === "real";
-  if (real && (event.schedule.intervals.length > 1 || event.schedule.intervals[0].startDate !== event.schedule.intervals[0].endDate)) when.textContent = eventDates(event, now);
+  if (real && (event.schedule.intervals.length > 1 || event.schedule.intervals[0].startDate !== event.schedule.intervals[0].endDate)) when.textContent = eventDates(event, now, dates);
   else if (real) when.append(...realSchedule(event));
   else when.append(time(event.schedule.date, calendarLabel(event.schedule.date)), " · ", time(event.schedule.time));
   const price = element("p", "event-price");
@@ -125,17 +143,10 @@ export function eventCard(event, catalog, scope = "descubrir", now = new Date())
   if (real) status.dataset.realStatus = event.id;
   card.append(tags, element(scope === "mi-espacio" ? "h4" : "h3", "", event.title), when,
     element("p", "", scope === "mi-espacio" ? [event.location.venue, catalog.zonesById.get(event.location.zoneId)].filter(Boolean).join(" · ") || locationLabel(event, catalog) : real ? event.location.venue + " · " + locationLabel(event, catalog) : locationLabel(event, catalog)), price,
-    ...(real ? [status] : []));
+    ...(real && (scope === "mi-espacio" || event.status !== "scheduled") ? [status] : []));
   if (real && scope === "descubrir" && !event.location.coordinates) card.append(element("p", "", "Ubicación sin punto verificado"));
-  if (real && (event.attendance.reservationRequired !== null || event.attendance.conditions)) {
-    const note = conditionsLabel(event.attendance);
-    const short = note.startsWith("El Archivo publica") ? "Horario especial de Navidad. Confirma el cierre."
-      : note.startsWith("La entrada es gratuita.") ? "Compras y servicios con posible coste."
-      : note.startsWith("Reserva previa.") ? "Reserva previa. Consulta la ficha." : note;
-    card.append(element("p", "", short));
-  } else if (event.attendance.reservationRequired) {
-    card.append(element("p", "", "Reserva previa"));
-  }
+  if (!real && !eligibleEvent(event)) card.append(element("p", "", "Sin reserva simulada"));
+  appendConditions(card, event, real);
   const action = element("a", "action action-primary", "Ver detalle");
   action.href = detailFragment(event.id);
   action.id = scope === "mi-espacio" ? `ver-guardado-${event.id}` : `ver-${event.id}`;
@@ -172,8 +183,8 @@ function detailBlock(title, ...lines) {
   return section;
 }
 
-export function eventDates(event, now = new Date()) {
-  const occurrence = nextOccurrence(event, madridNow(now));
+export function eventDates(event, now = new Date(), dates = []) {
+  const occurrence = nextOccurrence(event, madridNow(now), ...dates);
   if (!occurrence) return "Consulta las fechas en la ficha.";
   return (event.schedule.intervals.length > 1 || event.schedule.intervals[0].startDate !== event.schedule.intervals[0].endDate
     ? "Próximo pase: " : "") + calendarLabel(occurrence.date, true) + (occurrence.time ? " · " + occurrence.time : "");
@@ -232,6 +243,7 @@ function provenanceBlock(event, catalog) {
   const { source } = catalog;
   const { sourceUrl, consultedOn, updatedOn, publishedOn } = event.provenance;
   const block = detailBlock("Procedencia de los datos", "Evento real · " + source.provider,
+    element("p", "", "Confirma las condiciones con el organizador."),
     "Consulta: " + calendarLabel(consultedOn, true) + ".",
     updatedOn ? "Actualización del registro: " + calendarLabel(updatedOn, true) + "." : "Actualización del registro sin publicar.",
     "Selección parcial de datos normalizados. La copia se actualiza manualmente.");
@@ -299,7 +311,7 @@ export function eventDetail(event, catalog) {
 // No asignamos imágenes del catálogo demo a eventos reales o al escenario.
 export function activityImage(catalog, item) {
   const image = catalog.eventsById?.get(item.eventId)?.image;
-  if (!image) return null;
+  if (!image) return catalog.kind === "real" ? categoryCover(item.category) : null;
   const figure = illustration(image);
   figure.classList.add("activity-image");
   return figure;

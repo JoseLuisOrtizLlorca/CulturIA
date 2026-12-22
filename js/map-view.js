@@ -71,6 +71,7 @@ export function createMapView({ focus, remember }) {
   let triggerId;
   let venueSignature;
   let panelSignature;
+  let bounds = [];
 
   function setStatus(message, kind, retryable = false) {
     status.dataset.state = kind;
@@ -123,7 +124,7 @@ export function createMapView({ focus, remember }) {
       const link = element("a", "action action-secondary", event.title);
       link.id = "ver-mapa-" + event.id;
       link.href = detailFragment(event.id);
-      item.append(element("p", "", eventDates(event)), link);
+      item.append(element("p", "", eventDates(event, new Date(), bounds)), link);
       return item;
     });
     byId("mapa-eventos-recinto").replaceChildren(...items);
@@ -150,9 +151,9 @@ export function createMapView({ focus, remember }) {
     if (signature === venueSignature) return;
     venueSignature = signature;
     const previous = document.activeElement.id;
-    venuesList.replaceChildren(...[...groups.values()].map(({ id, venue, events }) => {
+    venuesList.replaceChildren(...[...groups.values()].map(({ id, venue }) => {
       const li = element("li");
-      const button = element("button", "action action-secondary", venue + " · " + events.length);
+      const button = element("button", "action action-secondary", venue);
       button.id = "recinto-" + id;
       button.dataset.venue = id;
       button.type = "button";
@@ -230,11 +231,11 @@ export function createMapView({ focus, remember }) {
           : "No se ha podido cargar la cartografía. La lista sigue disponible.", blank && !errors ? "blank" : "error", true);
       } else if (values.length > ok) {
         setStatus("Parte de la cartografía no está disponible. Puedes consultar la lista.", "partial", true);
-      } else setStatus("Cartografía disponible. Los puntos indican la ubicación aproximada de cada recinto.", "ready");
+      } else setStatus("", "ready");
     }
     layer.on("loading", () => {
       clearTimeout(timer);
-      setStatus("Cargando teselas del IGN…", "tiles", !retry.hidden);
+      setStatus("Cargando mapa…", "tiles", !retry.hidden);
       timer = setTimeout(update, 5000);
     });
     layer.on("tileloadstart", ({ tile, coords }) => tiles.set(tile, { coords, state: "pending" }));
@@ -258,7 +259,7 @@ export function createMapView({ focus, remember }) {
     if (!consent) return;
     if (map) return;
     const request = ++attempt;
-    setStatus("Cargando la biblioteca del mapa…", "library");
+    setStatus("Cargando mapa…", "library");
     try {
       leaflet = await library();
       if (request !== attempt || !active || !groups.size || map) return;
@@ -294,7 +295,9 @@ export function createMapView({ focus, remember }) {
     mapNode.hidden = controls.hidden = true;
   }
 
-  function render(entry, events, phase) {
+  function render(entry, events, phase, dates = []) {
+    if (bounds.join() !== dates.join()) panelSignature = undefined;
+    bounds = dates;
     section.hidden = entry.route !== "mapa";
     if (section.hidden) {
       if (active) unmount();
@@ -309,12 +312,6 @@ export function createMapView({ focus, remember }) {
       venueSignature = undefined;
     }
     groups = groupVenues(events);
-    const pinned = [...groups.values()].reduce((sum, venue) => sum + venue.events.length, 0);
-    const missing = events.length - pinned;
-    byId("mapa-resumen").textContent = groups.size
-      ? [groups.size + (groups.size === 1 ? " recinto" : " recintos"),
-        "Eventos localizados: " + pinned + " de " + events.length,
-        "Sin punto verificado: " + missing].join(" · ") : "";
     const oldSelection = selection;
     renderVenues();
     notice.hidden = consent || !groups.size || !navigator.onLine;
@@ -325,12 +322,12 @@ export function createMapView({ focus, remember }) {
     }
     if (!groups.size) {
       unmount();
-      setStatus(phase === "ready" ? (events.length ? "No hay ubicaciones con un punto verificado. Todos los eventos siguen en la lista."
+      setStatus(phase === "ready" ? (events.length ? "Sin ubicaciones verificadas. Consulta la lista."
         : "No hay resultados para mostrar en el mapa.") : "El mapa espera los resultados del catálogo.", "no-points");
       return;
     }
     if (!consent) {
-      setStatus("Puedes consultar los recintos sin cargar la cartografía.", "waiting");
+      setStatus("", "waiting");
       return;
     }
     if (oldSelection && !selection) {

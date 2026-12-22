@@ -23,7 +23,7 @@ html { scroll-padding-block: var(--space-8) calc(var(--nav-overlay, var(--size-b
   white-space: nowrap;
 }
 
-:focus-visible, main:focus, h1:focus, h2[tabindex]:focus, .field input[aria-invalid="true"]:focus {
+:focus-visible, .field input[aria-invalid="true"]:focus {
   outline: var(--border-focus) solid var(--focus-ring);
   outline-offset: var(--border-focus);
 }

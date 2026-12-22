@@ -27,7 +27,8 @@ function restoreDiscovery(entry) {
   if (!value || typeof value.query !== "string") return;
   for (const filters of [value.applied, value.draft]) {
     if (!filters || typeof filters.category !== "string" || typeof filters.zone !== "string"
-      || !["any", "today", "weekend", "custom"].includes(filters.dateMode)
+      || !["any", "today", "weekend", "custom", "range"].includes(filters.dateMode)
+      || (filters.dateEnd && !validDate(filters.dateEnd))
       || (filters.date !== "" && !validDate(filters.date))) return;
   }
   state.discovery[entry.mode] = value;

@@ -20,7 +20,7 @@ export function validateContext(input, reference, catalog) {
   const { date, start, end, duration, budget, group, categories, zone } = input;
   const errors = {};
   const today = madridNow(new Date(reference)).date;
-  if (!validDate(date) || date < today) errors.date = "Elige un día a partir de la fecha de referencia.";
+  if (!validDate(date) || date < today) errors.date = "Elige una fecha a partir del " + today.split("-").reverse().join("/") + ".";
   if (!!start !== !!end) errors.start = "Indica el inicio y el fin de la franja, o deja ambos vacíos.";
   if (duration !== null && !within(duration, 15, 480)) errors.duration = "Indica entre 15 y 480 minutos.";
   if (budget !== null && !within(budget, 0, Number.MAX_SAFE_INTEGER)) errors.budget = "Indica un importe válido en euros, con hasta dos decimales.";
@@ -30,8 +30,8 @@ export function validateContext(input, reference, catalog) {
   if (Object.keys(errors).length) return { errors };
   const first = civilInstant(date, start || "00:00");
   const last = civilInstant(end ? date : nextDate(date), end || "00:00");
-  if (first.issue) errors.start = "La hora de inicio no es válida o es ambigua en Madrid.";
-  if (last.issue) errors.end = "La hora final no es válida o es ambigua en Madrid.";
+  if (first.issue) errors.start = "La hora de inicio no es válida o es ambigua.";
+  if (last.issue) errors.end = "La hora final no es válida o es ambigua.";
   else if (last.instant <= reference) errors.end = "La franja ya ha transcurrido.";
   else if (last.instant <= first.instant) errors.end = "El fin debe ser posterior al inicio.";
   return Object.keys(errors).length ? { errors } : {

@@ -27,7 +27,7 @@ export function validateCriteria(criteria, reference, areas, categories) {
   const errors = {};
   const { date, start, end, count, groupSize, budgetMinor, marginMinutes, requiredZone, preferredCategories } = criteria;
   if (!Number.isFinite(reference)) return { errors: { date: "El origen carece de una fecha de referencia válida." } };
-  if (!validDate(date) || date < madridNow(new Date(reference)).date) errors.date = "Elige un día a partir de la fecha de referencia.";
+  if (!validDate(date) || date < madridNow(new Date(reference)).date) errors.date = "Elige una fecha a partir del " + madridNow(new Date(reference)).date.split("-").reverse().join("/") + ".";
   if (!validTime(start)) errors.start = "Indica una hora de inicio válida.";
   if (!validTime(end) || (validTime(start) && end <= start)) errors.end = "Indica una hora posterior al inicio, en el mismo día.";
   if (!within(count, 1, 4)) errors.count = "Indica entre 1 y 4 actividades.";
@@ -38,8 +38,8 @@ export function validateCriteria(criteria, reference, areas, categories) {
   if (!Array.isArray(preferredCategories) || preferredCategories.some(id => !categories.has(id))) errors.preferredCategories = "Revisa los intereses de este origen.";
   if (Object.keys(errors).length) return { errors };
   const first = civilInstant(date, start), last = civilInstant(date, end);
-  if (first.issue) errors.start = "Esta hora no existe o es ambigua por el cambio horario de Madrid.";
-  if (last.issue) errors.end = "Esta hora no existe o es ambigua por el cambio horario de Madrid.";
+  if (first.issue) errors.start = "Esta hora no existe o es ambigua por el cambio horario.";
+  if (last.issue) errors.end = "Esta hora no existe o es ambigua por el cambio horario.";
   else if (last.instant <= reference) errors.end = "La franja solicitada ya ha transcurrido. Elige una hora de fin posterior a la actual.";
   return Object.keys(errors).length ? { errors } : {
     value: { ...criteria, startInstant: first.instant, endInstant: last.instant, reference },
