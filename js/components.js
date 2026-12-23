@@ -141,7 +141,7 @@ export function eventCard(event, catalog, scope = "descubrir", now = new Date(),
   price.append(element("strong", "", priceLabel(event.price, real)));
   const status = element("p", "", real ? realStatus(event, madridNow(now)) : "Disponibilidad no confirmada");
   if (real) status.dataset.realStatus = event.id;
-  card.append(tags, element(scope === "mi-espacio" ? "h4" : "h3", "", event.title), when,
+  card.append(tags, element("h3", "", event.title), when,
     element("p", "", scope === "mi-espacio" ? [event.location.venue, catalog.zonesById.get(event.location.zoneId)].filter(Boolean).join(" · ") || locationLabel(event, catalog) : real ? event.location.venue + " · " + locationLabel(event, catalog) : locationLabel(event, catalog)), price,
     ...(real && (scope === "mi-espacio" || event.status !== "scheduled") ? [status] : []));
   if (real && scope === "descubrir" && !event.location.coordinates) card.append(element("p", "", "Ubicación sin punto verificado"));
@@ -162,7 +162,7 @@ export function unresolvedSavedCard(id, phase, index) {
   card.dataset.eventId = id;
   const title = phase === "ready" ? "Guardado sin ficha disponible" : "Guardado pendiente de consulta";
   const mode = eventMode(id);
-  card.append(element("span", "tag " + mode, modeLabels[mode]), element("h4", "", title));
+  card.append(element("span", "tag " + mode, modeLabels[mode]), element("h3", "", title));
   const message = phase === "ready" ? (mode === "real" ? "Ficha no disponible en esta copia del catálogo real." : "El evento ya no está en este catálogo.")
     : phase === "error" ? "La ficha se podrá consultar si se recupera el catálogo." : "El catálogo se está cargando.";
   card.append(element("p", "", message), savedControl(id, `${title.toLowerCase()} ${index + 1}`, "mi-espacio"));
