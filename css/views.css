@@ -196,7 +196,7 @@ body[data-route="mi-espacio"] .header-location { display: none; }
 .accessibility-facts li + li { margin-top: var(--gap-control); }
 
 .real-notice { background: var(--surface-selected); color: var(--text-selected); }
-.saved-group h4 { margin: 0; font-size: var(--font-size-heading-3, 1.15rem); }
+.saved-group .event-card h3 { margin: 0; font-size: var(--font-size-heading-3, 1.15rem); font-weight: 700; line-height: inherit; }
 
 .detail-real { grid-template-areas: "overview" "blocks"; }
 .detail-overview { grid-area: overview; display: grid; align-content: start; gap: var(--gap-section); }
@@ -504,7 +504,7 @@ body[data-route="mi-espacio"] .header-location { display: none; }
   background: var(--surface-selected); color: var(--text-selected); border-color: var(--border-selected); font-weight: 700;
 }
 .space-origin [aria-pressed="true"]::before { content: "\2713"; }
-.saved-group > h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.saved-group > h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .saved-count { font-size: 1.25rem; font-weight: 700; }
 .saved-group { margin-bottom: var(--gap-section); }
 .saved-grid.event-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); }
