@@ -1,5 +1,5 @@
 // Generado por tests/build-pwa-inventory.mjs. No editar a mano.
-export const generation = "c3770fd3dd1e78d4cd51dc0224a2a4ea8eb7baa64347d252453433ee122105c2";
+export const generation = "ceb135680deac4733371728115a26dae7c0fb5e95fe94853dfcd984b0d631031";
 export const essentials = [
   {
     "path": "assets/124-163-figma.png",
@@ -274,8 +274,8 @@ export const essentials = [
     "types": [
       "text/css"
     ],
-    "bytes": 39382,
-    "sha256": "df16430778668ac8fe96ef0e69ce754934385d257286c42b65fb2e9681431250"
+    "bytes": 39434,
+    "sha256": "f4dbedf501c7e51f83d7e4572a8be289831795315457ed2141d4076584f2b3d9"
   },
   {
     "path": "data/events-demo-v1.1.json",
@@ -291,7 +291,7 @@ export const essentials = [
       "text/html"
     ],
     "bytes": 38990,
-    "sha256": "d032a4d01ac038fb5d0fd5f3c965280619f22aabc8073d965a0f300fa9e9bc71"
+    "sha256": "bfd3f13b2e8ae738f610ddcb4c4d3d8ecc7f67a02fec163af0d8e278dd558dc9"
   },
   {
     "path": "js/agenda-data.js",
@@ -389,8 +389,8 @@ export const essentials = [
       "text/javascript",
       "application/javascript"
     ],
-    "bytes": 16978,
-    "sha256": "ace48559d7981e167ad40d52cd7573e4f09a891932f9bf06041d8cbc20754b52"
+    "bytes": 16946,
+    "sha256": "c55e928df0b08f6e904d3949c744710e76dccca8c44bd6e79f2a740a7261fdc8"
   },
   {
     "path": "js/context-search.js",
